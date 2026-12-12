@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BRAIN IQ – The Tricky Puzzle Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ========================================================================
+       BRAIN IQ – HAND-DRAWN SPIRAL NOTEBOOK ON WARM WOODEN DESK
+       ======================================================================== */
+    :root {
+      --ink: #231f20;
+      --ink-muted: #4b5568;
+      --paper: #fcfaf2;
+      --paper-shadow: #e6dec8;
+      --ruled-blue: rgba(116, 178, 232, 0.36);
+      --margin-pink: rgba(236, 98, 116, 0.55);
+      --wood-1: #935832;
+      --wood-2: #6f4022;
+      --wood-3: #4e2b14;
+      --red-btn: #e54857;
+      --red-dark: #ab2936;
+      --green-btn: #34b360;
+      --green-dark: #1d783d;
+      --yellow-btn: #ffd43b;
+      --yellow-dark: #b38206;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Nunito", "Fredoka", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--wood-2);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(32, 14, 5, 0.18) 0px,
+          rgba(32, 14, 5, 0.18) 2px,
+          transparent 2px,
+          transparent 156px
+        ),
+        repeating-linear-gradient(
+          87deg,
+          rgba(255, 214, 170, 0.05) 0px,
+          rgba(255, 214, 170, 0.05) 8px,
+          rgba(24, 9, 2, 0.09) 8px,
+          rgba(24, 9, 2, 0.09) 17px
+        ),
+        linear-gradient(155deg, var(--wood-1) 0%, var(--wood-2) 52%, var(--wood-3) 100%);
+    }
+
+    .font-display {
+      font-family: "Fredoka", "Nunito", sans-serif;
+    }
+
+    .font-hand {
+      font-family: "Patrick Hand", "Fredoka", cursive, sans-serif;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 432px;
+      height: 100dvh;
+      max-height: 100dvh;
+      min-height: 0;
+      margin: 0 auto;
+      padding: max(4px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)) 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-ad-dock {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 2px 6px;
+      margin-bottom: 4px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: linear-gradient(180deg, #fffdf7 0%, #f6efe0 100%);
+      box-shadow: 0 2.5px 0 rgba(25, 16, 10, 0.45), inset 0 1px 0 #ffffff;
+      flex-shrink: 0;
+    }
+
+    .top-dock-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 7px;
+      border-radius: 9px;
+      border: 1.5px solid var(--ink);
+      background: #fff0a8;
+      font-family: "Fredoka", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .notebook-sheet {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      background-color: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px 14px 4px 4px;
+      box-shadow:
+        0 6px 0 rgba(25, 16, 10, 0.45),
+        0 12px 20px rgba(15, 7, 2, 0.5),
+        inset 0 0 22px rgba(214, 198, 162, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .notebook-ruled-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to bottom, transparent 42px, var(--margin-pink) 42px, var(--margin-pink) 44.5px, transparent 44.5px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 26px,
+          var(--ruled-blue) 26px,
+          var(--ruled-blue) 27.5px
+        );
+      background-position: 0 0, 0 45px;
+    }
+
+    .notebook-ruled-lines::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34px;
+      width: 1.5px;
+      background: rgba(236, 98, 116, 0.24);
+    }
+
+    .spiral-header {
+      position: relative;
+      z-index: 2;
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 0 10px;
+      background: linear-gradient(to bottom, #e9dfc6, var(--paper));
+      border-bottom: 1.5px dashed rgba(35, 31, 32, 0.24);
+    }
+
+    .spiral-hole-slot {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spiral-ring {
+      position: absolute;
+      top: -9px;
+      width: 5px;
+      height: 15px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #68707d, #e2e8f0 48%, #525966);
+      border: 1.5px solid var(--ink);
+      transform: rotate(-8deg);
+    }
+
+    .spiral-punch {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #472a17;
+      border: 2px solid var(--ink);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.55);
+    }
+
+    .torn-bottom-edge {
+      position: relative;
+      height: 10px;
+      flex-shrink: 0;
+      z-index: 3;
+      background:
+        linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 10px repeat-x,
+        linear-gradient(225deg, var(--paper) 50%, transparent 50%) 6px 0 / 12px 10px repeat-x;
+      filter: drop-shadow(0 2px 1px rgba(35, 31, 32, 0.35));
+      margin-top: -1px;
+    }
+
+    .sketch-btn {
+      position: relative;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    .sketch-btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .sketch-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #ff6170 0%, var(--red-btn) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--red-dark), 0 6px 10px rgba(35, 31, 32, 0.22);
+      text-shadow: 0 1.5px 0 var(--red-dark);
+    }
+    .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 var(--red-dark); }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4fd17b 0%, var(--green-btn) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--green-dark), 0 6px 10px rgba(35, 31, 32, 0.22);
+      text-shadow: 0 1.5px 0 var(--green-dark);
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--green-dark); }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #ffe478 0%, #f5be27 100%);
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--yellow-dark), 0 5px 8px rgba(35, 31, 32, 0.18);
+    }
+    .btn-yellow:active:not(:disabled) { box-shadow: 0 1px 0 var(--yellow-dark); }
+
+    .btn-cream {
+      background: linear-gradient(180deg, #fffdf8 0%, #f2ead6 100%);
+      color: var(--ink);
+      box-shadow: 0 3.5px 0 #8a806c, 0 5px 8px rgba(35, 31, 32, 0.14);
+    }
+    .btn-cream:active:not(:disabled) { box-shadow: 0 1px 0 #8a806c; }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #e3f2ff 0%, #b9defc 100%);
+      color: var(--ink);
+      box-shadow: 0 3.5px 0 #5985ab, 0 5px 8px rgba(35, 31, 32, 0.14);
+    }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #5985ab; }
+
+    .hint-circle-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px !important;
+      padding: 0 !important;
+      flex-shrink: 0;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1.2deg); }
+    }
+
+    @keyframes bulbGlow {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 4px rgba(255, 212, 59, 0.55)); }
+      50% { transform: scale(1.1) rotate(5deg); filter: drop-shadow(0 0 11px rgba(255, 212, 59, 0.95)); }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px) rotate(-2deg); }
+      36% { transform: translateX(9px) rotate(2deg); }
+      54% { transform: translateX(-7px) rotate(-1.5deg); }
+      72% { transform: translateX(6px) rotate(1deg); }
+      90% { transform: translateX(-3px); }
+    }
+
+    @keyframes pageEnter {
+      0% { opacity: 0.25; transform: translateX(24px) rotate(1.2deg); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.08); }
+    }
+
+    .anim-float { animation: mascotFloat 3.1s ease-in-out infinite; }
+    .anim-bulb { animation: bulbGlow 2.4s ease-in-out infinite; }
+    .anim-shake { animation: wrongShake 0.44s ease-in-out; }
+    .anim-page { animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-pop { animation: modalPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .mascot-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 4.2s infinite;
+    }
+
+    .puzzle-stage {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 162px;
+      max-height: 304px;
+      border: 2px dashed rgba(35, 31, 32, 0.45);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 240, 168, 0.3), transparent 45%),
+        radial-gradient(circle at 86% 82%, rgba(205, 232, 255, 0.34), transparent 45%),
+        rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 2px 6px rgba(35, 31, 32, 0.06);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .draggable-obj {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .draggable-obj.is-dragging {
+      cursor: grabbing;
+      z-index: 45 !important;
+      transform: scale(1.07);
+      box-shadow: 0 10px 18px rgba(35, 31, 32, 0.25);
+      filter: drop-shadow(0 8px 14px rgba(35, 31, 32, 0.28));
+    }
+
+    .tappable-obj {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.13s ease;
+    }
+
+    .tappable-obj:active {
+      transform: scale(0.94);
+    }
+
+    .notebook-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 65;
+      background: var(--ink);
+      color: #fffdf7;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .notebook-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    #celebration-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(35, 31, 32, 0.28);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Banner Dock (#top-banner-slot & #adsterra-320x50-slot + BRAIN IQ Badge) -->
+    <div id="top-banner-slot" class="top-ad-dock overflow-hidden">
+      <div id="adsterra-320x50-slot" class="flex items-center justify-center overflow-hidden rounded-lg" style="width: 320px; max-width: 100%; height: 50px;"></div>
+      <div class="top-dock-badge">BRAIN<br/>IQ</div>
+    </div>
+
+    <!-- Main Spiral Notebook Sheet -->
+    <main id="notebook" class="notebook-sheet" aria-live="polite">
+      <div class="notebook-ruled-lines"></div>
+      <div id="spiral-strip" class="spiral-header"></div>
+      <div id="screen-root" class="relative z-10 flex-1 min-h-0 flex flex-col"></div>
+
+      <!-- HTML5 Canvas Particle / Confetti / Star Burst Layer -->
+      <canvas id="celebration-canvas"></canvas>
+
+      <div id="toast" class="notebook-toast" role="status"></div>
+
+      <!-- General Modal / Overlay Container -->
+      <div id="modal-root" class="hidden fixed inset-0 z-50 bg-[#231f20]/55 backdrop-blur-[1px] flex items-center justify-center p-4"></div>
+
+      <!-- Dedicated Ad Modal (#ad-modal with #ad-modal-slot) -->
+      <div id="ad-modal" class="hidden fixed inset-0 z-[60] bg-[#231f20]/70 backdrop-blur-[1px] flex items-center justify-center p-4"></div>
+    </main>
+
+    <div class="torn-bottom-edge"></div>
+
+    <!-- Non-Gameplay Home Sponsored & Adsterra Container Bar -->
+    <div id="adsterra-banner-bar" class="mt-1.5 px-2.5 py-1.5 rounded-xl border-2 border-[#231f20] bg-gradient-to-b from-[#fffdf7] to-[#f5ede0] flex flex-col items-center justify-center shadow-[0_3px_0_rgba(25,16,10,0.45)] flex-shrink-0 overflow-hidden" style="max-height: 124px;">
+      <span class="text-[9px] font-black uppercase tracking-wider text-[#4b5568] mb-0.5">Sponsored Ad</span>
+      <div id="adsterra-sponsored-mount" class="w-full flex flex-col items-center justify-center overflow-hidden gap-1">
+        <div id="container-98aa8925c7c551728228ad4848f13d21" class="w-full flex items-center justify-center overflow-hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Adsterra Async Script Tags -->
+  <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/98aa8925c7c551728228ad4848f13d21"></script>
+  <script async data-cfasync="false" src="https://bicea.org/14/092da730de029007c6133cafbbbd68c6"></script>
+
+  <script>
+    /* ========================================================================
+       1. SaveSystem – LocalStorage Persistence (200+ Levels, Coins, Hints, Daily)
+       ======================================================================== */
+    const SaveSystem = (() => {
+      const STORAGE_KEY = "BRAIN_IQ_NOTEBOOK_SAVE_V2";
+      const TOTAL_LEVELS = 200;
+
+      const defaultState = () => ({
+        currentLevel: 1,
+        unlockedLevel: 1,
+        completedLevels: [],
+        adSkippedLevels: [],
+        coins: 60,
+        hintsUsed: 0,
+        score: 0,
+        settings: {
+          soundFx: true,
+          bgm: false
+        },
+        dailyChallenge: {
+          lastClaimedDate: "",
+          completedDate: ""
+        }
+      });
+
+      let state = defaultState();
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function load() {
+        const fresh = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = {
+              ...fresh,
+              ...parsed,
+              currentLevel: Math.min(TOTAL_LEVELS, Math.max(1, Number(parsed.currentLevel) || 1)),
+              unlockedLevel: Math.min(TOTAL_LEVELS, Math.max(1, Number(parsed.unlockedLevel) || 1)),
+              completedLevels: Array.isArray(parsed.completedLevels)
+                ? parsed.completedLevels.map(Number).filter(n => n >= 1 && n <= TOTAL_LEVELS)
+                : [],
+              adSkippedLevels: Array.isArray(parsed.adSkippedLevels)
+                ? parsed.adSkippedLevels.map(Number).filter(n => n >= 1 && n <= TOTAL_LEVELS)
+                : [],
+              coins: Number.isFinite(Number(parsed.coins)) ? Math.max(0, Number(parsed.coins)) : fresh.coins,
+              hintsUsed: Math.max(0, Number(parsed.hintsUsed) || 0),
+              score: Math.max(0, Number(parsed.score) || 0),
+              settings: {
+                soundFx: parsed.settings && typeof parsed.settings.soundFx === "boolean" ? parsed.settings.soundFx : true,
+                bgm: parsed.settings && typeof parsed.settings.bgm === "boolean" ? parsed.settings.bgm : false
+              },
+              dailyChallenge: {
+                lastClaimedDate: (parsed.dailyChallenge && parsed.dailyChallenge.lastClaimedDate) || "",
+                completedDate: (parsed.dailyChallenge && parsed.dailyChallenge.completedDate) || ""
+              }
+            };
+          } else {
+            state = fresh;
+          }
+        } catch (_) {
+          state = fresh;
+        }
+        return state;
+      }
+
+      function isLevelUnlocked(levelId) {
+        return (
+          levelId <= state.unlockedLevel ||
+          state.completedLevels.includes(levelId) ||
+          state.adSkippedLevels.includes(levelId)
+        );
+      }
+
+      function unlockLevel(levelId, viaAdSkip = false) {
+        if (viaAdSkip && !state.adSkippedLevels.includes(levelId)) {
+          state.adSkippedLevels.push(levelId);
+          state.adSkippedLevels.sort((a, b) => a - b);
+        }
+        const nextUnlock = Math.min(TOTAL_LEVELS, levelId + 1);
+        state.unlockedLevel = Math.max(state.unlockedLevel, levelId, nextUnlock);
+        state.currentLevel = nextUnlock;
+        save();
+      }
+
+      function markLevelCompleted(levelId, points = 120) {
+        const firstTime = !state.completedLevels.includes(levelId);
+        if (firstTime) {
+          state.completedLevels.push(levelId);
+          state.completedLevels.sort((a, b) => a - b);
+          state.score += points;
+          state.coins += 10;
+        }
+        const nextLv = Math.min(TOTAL_LEVELS, levelId + 1);
+        state.unlockedLevel = Math.max(state.unlockedLevel, nextLv);
+        state.currentLevel = nextLv;
+        save();
+        return firstTime;
+      }
+
+      function resetAll() {
+        state = defaultState();
+        save();
+        return state;
+      }
+
+      return {
+        TOTAL_LEVELS,
+        get state() { return state; },
+        getTodayKey,
+        load,
+        save,
+        isLevelUnlocked,
+        unlockLevel,
+        markLevelCompleted,
+        resetAll
+      };
+    })();
+
+    /* ========================================================================
+       2. SoundEngine – Web Audio API Sound Effects & Cute Background Melody
+       ======================================================================== */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let bgmInterval = null;
+      let step = 0;
+      const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.0, 783.99];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function unlock() {
+        ensureCtx();
+        syncBgm();
+      }
+
+      function tone(freq, duration = 0.12, type = "sine", gainVal = 0.08, delay = 0) {
+        if (!SaveSystem.state.settings.soundFx) return;
+        const c = ensureCtx();
+        if (!c) return;
+        try {
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      function playMelodyStep() {
+        if (!SaveSystem.state.settings.bgm || !ctx || ctx.state !== "running") return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(melodyNotes[step % melodyNotes.length], now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.022, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+          step += 1;
+        } catch (_) {}
+      }
+
+      function syncBgm() {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+        if (SaveSystem.state.settings.bgm) {
+          bgmInterval = setInterval(playMelodyStep, 420);
+        }
+      }
+
+      function vibrate(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === "function") {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+
+      return {
+        unlock,
+        syncBgm,
+        vibrate,
+        tap: () => tone(620, 0.07, "triangle", 0.07),
+        pickup: () => tone(440, 0.08, "sine", 0.06),
+        drop: () => tone(330, 0.08, "sine", 0.06),
+        hint: () => {
+          tone(587.33, 0.11, "triangle", 0.08, 0);
+          tone(880, 0.16, "triangle", 0.08, 0.09);
+        },
+        pageTurn: () => tone(480, 0.09, "sine", 0.05),
+        wrong: () => {
+          tone(220, 0.14, "sawtooth", 0.06, 0);
+          tone(175, 0.18, "sawtooth", 0.06, 0.11);
+        },
+        win: () => {
+          tone(523.25, 0.11, "triangle", 0.09, 0);
+          tone(659.25, 0.11, "triangle", 0.09, 0.09);
+          tone(783.99, 0.11, "triangle", 0.09, 0.18);
+          tone(1046.5, 0.24, "triangle", 0.1, 0.27);
+        }
+      };
+    })();
+
+    /* ========================================================================
+       3. AnimationSystem – HTML5 Canvas Confetti, Star Bursts & Toast Helpers
+       ======================================================================== */
+    const AnimationSystem = (() => {
+      let canvas = null;
+      let ctx = null;
+      let particles = [];
+      let rafId = null;
+      let toastTimer = null;
+
+      function initCanvas() {
+        canvas = document.getElementById("celebration-canvas");
+        if (!canvas) return;
+        ctx = canvas.getContext("2d");
+        resize();
+        window.addEventListener("resize", resize);
+      }
+
+      function resize() {
+        if (!canvas) return;
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawStar(c, x, y, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        c.beginPath();
+        c.moveTo(x, y - outerR);
+        for (let i = 0; i < spikes; i++) {
+          c.lineTo(x + Math.cos(rot) * outerR, y + Math.sin(rot) * outerR);
+          rot += step;
+          c.lineTo(x + Math.cos(rot) * innerR, y + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+
+      function tick() {
+        if (!canvas || !ctx) return;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        particles = particles.filter(p => p.alpha > 0.02 && p.y < h + 30);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vRot;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = "#231f20";
+          ctx.lineWidth = 1.4;
+
+          if (p.shape === "star") {
+            drawStar(ctx, 0, 0, 5, p.size, p.size * 0.45);
+          } else if (p.shape === "circle") {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+            ctx.strokeRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function burstCelebration(originXRatio = 0.5, originYRatio = 0.35) {
+        if (!canvas) initCanvas();
+        if (!canvas) return;
+        resize();
+        const w = canvas.clientWidth || 360;
+        const h = canvas.clientHeight || 540;
+        const cx = w * originXRatio;
+        const cy = h * originYRatio;
+        const palette = ["#ff6170", "#ffd43b", "#4fd17b", "#74c0fc", "#ffa8d5", "#fff0a8"];
+        const shapes = ["rect", "star", "circle"];
+
+        for (let i = 0; i < 36; i++) {
+          const isBurst = i < 16;
+          const angle = isBurst
+            ? (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3
+            : -Math.PI / 2 + (Math.random() - 0.5) * 1.1;
+          const speed = isBurst ? 2.2 + Math.random() * 4.2 : 2.5 + Math.random() * 3.8;
+          particles.push({
+            x: isBurst ? cx : Math.random() * w,
+            y: isBurst ? cy : -10 - Math.random() * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isBurst ? 1.5 : 0),
+            gravity: 0.14,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.18,
+            size: 7 + Math.random() * 6,
+            color: palette[i % palette.length],
+            shape: shapes[i % shapes.length],
+            alpha: 1,
+            decay: 0.0085 + Math.random() * 0.006
+          });
+        }
+
+        if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      return { initCanvas, resize, burstCelebration, showToast };
+    })();
+
+    /* ========================================================================
+       4. AdManager – Top 320x50 Banner, Home Sponsored Bar & #ad-modal Slots
+       ======================================================================== */
+    const AdManager = (() => {
+      let topRetryTimer = null;
+      let homeRetryTimer = null;
+
+      const isNative = () =>
+        Boolean(
+          window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === "function" &&
+          window.Capacitor.isNativePlatform()
+        );
+
+      function inject320x50Iframe(containerEl, fallbackLabel = "Sponsored 320x50") {
+        if (!containerEl) return;
+        try {
+          containerEl.innerHTML = "";
+          const holder = document.createElement("div");
+          holder.className = "w-full h-full flex items-center justify-center overflow-hidden";
+          containerEl.appendChild(holder);
+
+          window.atOptions = {
+            key: "878d39ad391a5d88aaa88ac54793be9e",
+            format: "iframe",
+            height: 50,
+            width: 320,
+            params: {}
+          };
+
+          const s = document.createElement("script");
+          s.async = true;
+          s.setAttribute("data-cfasync", "false");
+          s.src = "https://bicea.org/22/878d39ad391a5d88aaa88ac54793be9e";
+          s.onerror = () => {
+            const fb = document.createElement("div");
+            fb.className = "text-[10px] font-extrabold text-[#231f20] bg-[#fff0a8] border border-[#231f20] rounded-lg px-2 py-0.5";
+            fb.textContent = fallbackLabel;
+            holder.appendChild(fb);
+          };
+          holder.appendChild(s);
+        } catch (_) {}
+      }
+
+      function ensureTopBanner(force = false) {
+        const topSlot = document.getElementById("top-banner-slot");
+        const slot320 = document.getElementById("adsterra-320x50-slot");
+        if (topSlot) topSlot.classList.remove("hidden");
+        if (!slot320) return;
+
+        const hasIframe = Boolean(slot320.querySelector("iframe"));
+        if (force || !hasIframe) {
+          inject320x50Iframe(slot320, "BRAIN IQ · Ad Slot");
+        }
+
+        clearTimeout(topRetryTimer);
+        topRetryTimer = setTimeout(() => {
+          if (slot320.isConnected && !slot320.querySelector("iframe")) {
+            inject320x50Iframe(slot320, "BRAIN IQ · Ad Slot");
+          }
+        }, 2300);
+      }
+
+      function mountAdsterraInto(targetEl, options = {}) {
+        if (!targetEl) return;
+        const {
+          includeBanner320 = true,
+          includeContainer = true,
+          includePopScript = true,
+          uid = String(Date.now())
+        } = options;
+
+        targetEl.innerHTML = "";
+
+        if (includeBanner320) {
+          const bDiv = document.createElement("div");
+          bDiv.id = `adsterra-320-${uid}`;
+          bDiv.className = "w-full flex items-center justify-center overflow-hidden";
+          bDiv.style.minHeight = "50px";
+          targetEl.appendChild(bDiv);
+          inject320x50Iframe(bDiv, `Sponsored Unit (${uid})`);
+        }
+
+        if (includeContainer) {
+          const cDiv = document.createElement("div");
+          cDiv.id = "container-98aa8925c7c551728228ad4848f13d21";
+          cDiv.className = "w-full flex items-center justify-center overflow-hidden";
+          targetEl.appendChild(cDiv);
+
+          const s1 = document.createElement("script");
+          s1.async = true;
+          s1.setAttribute("fetchpriority", "high");
+          s1.setAttribute("data-cfasync", "false");
+          s1.src = "https://bicea.org/21/98aa8925c7c551728228ad4848f13d21";
+          targetEl.appendChild(s1);
+        }
+
+        if (includePopScript) {
+          const s2 = document.createElement("script");
+          s2.async = true;
+          s2.setAttribute("data-cfasync", "false");
+          s2.src = "https://bicea.org/14/092da730de029007c6133cafbbbd68c6";
+          targetEl.appendChild(s2);
+        }
+      }
+
+      function refreshSponsored(force = false) {
+        const mount = document.getElementById("adsterra-sponsored-mount");
+        const bar = document.getElementById("adsterra-banner-bar");
+        if (!mount || !bar || bar.classList.contains("hidden")) return;
+
+        const hasIframe = Boolean(mount.querySelector("iframe"));
+        if (force || !hasIframe) {
+          mountAdsterraInto(mount, {
+            includeBanner320: true,
+            includeContainer: true,
+            includePopScript: true,
+            uid: "home"
+          });
+        }
+
+        clearTimeout(homeRetryTimer);
+        homeRetryTimer = setTimeout(() => {
+          if (!bar.classList.contains("hidden") && !mount.querySelector("iframe")) {
+            mountAdsterraInto(mount, {
+              includeBanner320: true,
+              includeContainer: true,
+              includePopScript: true,
+              uid: `home_retry_${Date.now()}`
+            });
+          }
+        }, 2500);
+      }
+
+      function showBanner(screenName) {
+        ensureTopBanner(false);
+        const adsterraBar = document.getElementById("adsterra-banner-bar");
+        if (adsterraBar) {
+          if (screenName === "home") {
+            adsterraBar.classList.remove("hidden");
+            refreshSponsored(true);
+          } else {
+            adsterraBar.classList.add("hidden");
+          }
+        }
+      }
+
+      function hideBanner() {
+        ensureTopBanner(false);
+        const adsterraBar = document.getElementById("adsterra-banner-bar");
+        if (adsterraBar) adsterraBar.classList.add("hidden");
+      }
+
+      async function showInterstitial() {
+        return { shown: true, isTestPlaceholder: !isNative() };
+      }
+
+      async function showRewarded(rewardCoins = 25) {
+        return new Promise(resolve => {
+          setTimeout(() => resolve({ rewarded: true, coinsGranted: rewardCoins }), 360);
+        });
+      }
+
+      return {
+        ensureTopBanner,
+        mountAdsterraInto,
+        refreshSponsored,
+        showBanner,
+        hideBanner,
+        showInterstitial,
+        showRewarded
+      };
+    })();
+
+    /* ========================================================================
+       5. Hand-Drawn SVG Cartoon Characters & Doodle Art
+       ======================================================================== */
+    const DoodleArt = {
+      mascotSVG(mood = "happy", size = 96) {
+        const mouth =
+          mood === "happy"
+            ? `<path d="M40 66 Q52 79 64 66 Z" fill="#ff7b89" stroke="#231f20" stroke-width="2.6" stroke-linejoin="round"/>`
+            : `<path d="M42 66 Q52 74 62 66" fill="none" stroke="#231f20" stroke-width="2.8" stroke-linecap="round"/>`;
+
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M52 20 C50 11, 58 7, 63 12 C66 15, 60 21, 52 20 Z" fill="#c9f2dc" stroke="#231f20" stroke-width="2.5"/>
+            <path d="M52 20 L52 26" stroke="#231f20" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M25 68 Q13 62 16 52" fill="none" stroke="#231f20" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="16" cy="51" r="4.5" fill="#fff0a8" stroke="#231f20" stroke-width="2.3"/>
+            <path d="M79 68 Q91 62 88 52" fill="none" stroke="#231f20" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="88" cy="51" r="4.5" fill="#fff0a8" stroke="#231f20" stroke-width="2.3"/>
+            <ellipse cx="40" cy="93" rx="9" ry="5" fill="#ffd1dc" stroke="#231f20" stroke-width="2.4"/>
+            <ellipse cx="64" cy="93" rx="9" ry="5" fill="#ffd1dc" stroke="#231f20" stroke-width="2.4"/>
+            <rect x="24" y="25" width="56" height="65" rx="26" fill="#cde8ff" stroke="#231f20" stroke-width="2.8"/>
+            <path d="M30 35 Q52 28 74 35" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+            <ellipse cx="32" cy="62" rx="4.8" ry="3" fill="#ff9eb5" opacity="0.75"/>
+            <ellipse cx="72" cy="62" rx="4.8" ry="3" fill="#ff9eb5" opacity="0.75"/>
+            <path d="M34 45 Q39 41 45 45" fill="none" stroke="#231f20" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M59 45 Q65 41 70 45" fill="none" stroke="#231f20" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="mascot-eye">
+              <circle cx="39" cy="54" r="6.2" fill="#ffffff" stroke="#231f20" stroke-width="2.4"/>
+              <circle cx="40" cy="54.5" r="2.9" fill="#231f20"/>
+              <circle cx="41" cy="53" r="1.1" fill="#ffffff"/>
+            </g>
+            <g class="mascot-eye">
+              <circle cx="65" cy="54" r="6.2" fill="#ffffff" stroke="#231f20" stroke-width="2.4"/>
+              <circle cx="66" cy="54.5" r="2.9" fill="#231f20"/>
+              <circle cx="67" cy="53" r="1.1" fill="#ffffff"/>
+            </g>
+            ${mouth}
+          </svg>
+        `;
+      },
+
+      bulbSVG(size = 32) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 5 C12.5 5 8 10.2 8 16.5 C8 20.8 10.5 23.8 12.6 26.2 C13.8 27.6 14.5 28.8 14.5 30.2 H25.5 C25.5 28.8 26.2 27.6 27.4 26.2 C29.5 23.8 32 20.8 32 16.5 C32 10.2 27.5 5 20 5 Z" fill="#ffd43b" stroke="#231f20" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M14 14.5 C14 11.2 16.5 9 20 9" stroke="#fff9db" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="15" y="30.5" width="10" height="3.5" rx="1.5" fill="#e2e8f0" stroke="#231f20" stroke-width="2"/>
+            <rect x="16.5" y="34" width="7" height="3" rx="1.5" fill="#cbd5e1" stroke="#231f20" stroke-width="2"/>
+            <path d="M20 1.5 V4 M34.5 16.5 H37.5 M2.5 16.5 H5.5 M30.5 6 L32.8 3.7 M9.5 6 L7.2 3.7" stroke="#f59f00" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `;
+      },
+
+      coinSVG(size = 18) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="#ffd43b" stroke="#231f20" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="6.2" fill="none" stroke="#e6a700" stroke-width="1.4" stroke-dasharray="2 2"/>
+            <path d="M12 7.5 V16.5 M9.8 9.8 C9.8 8.7 14.2 8.7 14.2 10.6 C14.2 12.2 9.8 11.8 9.8 13.8 C9.8 15.5 14.2 15.5 14.2 14.2" stroke="#231f20" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+    };
+
+    /* ========================================================================
+       6. LevelGenerator / LevelData – 200 Levels (Scalable to 500+ Levels)
+       ======================================================================== */
+    const LevelGenerator = (() => {
+      const CATEGORIES = [
+        "Tricky Logic",
+        "Maths Challenge",
+        "Funny Riddle",
+        "Hidden Object",
+        "Animal Puzzle",
+        "Creative Thinking",
+        "Object Manipulation",
+        "Visual Observation",
+        "Unexpected Solution",
+        "Everyday Life"
+      ];
+
+      const SIGNATURE_LEVELS = [
+        {
+          id: 1,
+          category: "Tricky Logic",
+          difficulty: "Easy",
+          prompt: "Two clouds hide the sun! Drag BOTH away so the sunny face shines!",
+          mechanic: "drag-reveal",
+          hint: "Don't stop at one cloud—slide both clouds away from the sun.",
+          explanation: "Two clouds were blocking the sun! Moving both away reveals the bright sun.",
+          points: 110
+        },
+        {
+          id: 2,
+          category: "Maths Challenge",
+          difficulty: "Easy",
+          prompt: "Look closely! Which bucket holds MORE water without leaking?",
+          mechanic: "tap-choice",
+          hint: "Check bottom holes on both buckets before tapping.",
+          explanation: "The tall bucket has a leak near the bottom, while the wide bucket is watertight.",
+          points: 110
+        },
+        {
+          id: 3,
+          category: "Funny Riddle",
+          difficulty: "Easy",
+          prompt: "I have keys but no locks, and space but no room. Tap the right one!",
+          mechanic: "tap-choice",
+          hint: "Think of a typing device with a spacebar—not a toolbox or map.",
+          explanation: "A keyboard has keys and a spacebar, with no locks or rooms.",
+          points: 110
+        },
+        {
+          id: 4,
+          category: "Hidden Object",
+          difficulty: "Easy",
+          prompt: "Slide the pink flap AND the decoy note to uncover the hidden star!",
+          mechanic: "drag-reveal",
+          hint: "Move both covering pieces off the star, then tap the star.",
+          explanation: "Clearing both covers exposes the hidden star underneath.",
+          points: 110
+        },
+        {
+          id: 5,
+          category: "Animal Puzzle",
+          difficulty: "Easy",
+          prompt: "Drag the bone onto the puppy's bowl—watch out for the decoy rock!",
+          mechanic: "drag-to-target",
+          hint: "Only the bone feeds the puppy; don't drop the rock in the bowl.",
+          explanation: "Dropping the bone into the bowl makes the puppy happy!",
+          points: 110
+        },
+        {
+          id: 6,
+          category: "Creative Thinking",
+          difficulty: "Easy",
+          prompt: "Drag the working bulb onto the lamp socket (skip the cracked bulb!).",
+          mechanic: "drag-to-target",
+          hint: "Pick the bright intact bulb rather than the cracked one.",
+          explanation: "Only a working bulb lights up the lamp socket!",
+          points: 110
+        },
+        {
+          id: 7,
+          category: "Object Manipulation",
+          difficulty: "Easy",
+          prompt: "Rub the eraser thoroughly across the dark smudge to reveal the digit!",
+          mechanic: "drag-rub",
+          hint: "Keep dragging the eraser back and forth over the smudge until it fades.",
+          explanation: "Thorough erasing clears the smudge and reveals the hidden '7'!",
+          points: 110
+        },
+        {
+          id: 8,
+          category: "Visual Observation",
+          difficulty: "Easy",
+          prompt: "Spot the sneaky tomato among the apples—look at shape & stem!",
+          mechanic: "tap-choice",
+          hint: "One fruit is a tomato rather than an apple.",
+          explanation: "Sharp observation spots the tomato right among the apples!",
+          points: 110
+        },
+        {
+          id: 9,
+          category: "Unexpected Solution",
+          difficulty: "Easy",
+          prompt: "Tap the frog 5 times cleanly to bounce all the way to the lily pad!",
+          mechanic: "multi-tap",
+          hint: "Give the frog 5 steady taps—tapping a decoy bug won't count.",
+          explanation: "Five taps give the frog enough lift to reach the lily pad!",
+          points: 110
+        },
+        {
+          id: 10,
+          category: "Everyday Life",
+          difficulty: "Easy",
+          prompt: "Drag the umbrella over the duckling to shield it from the rain!",
+          mechanic: "drag-to-target",
+          hint: "Place the umbrella right above/over the duckling.",
+          explanation: "Holding the umbrella over the duckling keeps it dry!",
+          points: 110
+        },
+        {
+          id: 11,
+          category: "Tricky Logic",
+          difficulty: "Medium",
+          prompt: "Tap in STRICT ascending order: 2 → 4 → 7 → 9 (1 mistake resets!).",
+          mechanic: "sequence-tap",
+          hint: "Tap 2, then 4, then 7, then 9 without tapping out of order.",
+          explanation: "2 → 4 → 7 → 9 orders every number from smallest to largest.",
+          points: 135
+        },
+        {
+          id: 12,
+          category: "Maths Challenge",
+          difficulty: "Medium",
+          prompt: "Tap TWO numbers that add up to 12 (watch out for decoys!).",
+          mechanic: "combine-sum",
+          hint: "Find two numbers whose sum equals 12, like 5 + 7.",
+          explanation: "5 + 7 = 12! Exact pair addition solves it.",
+          points: 135
+        },
+        {
+          id: 13,
+          category: "Funny Riddle",
+          difficulty: "Medium",
+          prompt: "What gets wetter the more it dries? Choose carefully!",
+          mechanic: "tap-choice",
+          hint: "You use it after a shower or washing hands.",
+          explanation: "A towel gets wetter the more it dries!",
+          points: 135
+        },
+        {
+          id: 14,
+          category: "Hidden Object",
+          difficulty: "Medium",
+          prompt: "Slide the cactus aside to uncover the hidden key!",
+          mechanic: "drag-reveal",
+          hint: "Drag the cactus away from the key to uncover it.",
+          explanation: "Moving the cactus uncovers the brass key hiding behind it!",
+          points: 135
+        },
+        {
+          id: 15,
+          category: "Animal Puzzle",
+          difficulty: "Medium",
+          prompt: "Press and hold the sleepy owl for 1.4 seconds to wake it!",
+          mechanic: "long-press",
+          hint: "Keep holding down for a little over a second—don't release early.",
+          explanation: "Holding steady for 1.4s wakes the sleepy owl right up!",
+          points: 135
+        },
+        {
+          id: 16,
+          category: "Creative Thinking",
+          difficulty: "Medium",
+          prompt: "Drag the lit match onto the candle wick to light the flame!",
+          mechanic: "drag-to-target",
+          hint: "Move the match over to the candle target.",
+          explanation: "Bringing the match to the candle lights it up!",
+          points: 135
+        },
+        {
+          id: 17,
+          category: "Object Manipulation",
+          difficulty: "Medium",
+          prompt: "Drag the heavy 50kg weight far off the seesaw plank!",
+          mechanic: "drag-out",
+          hint: "Pull the 50kg weight well away from its starting spot.",
+          explanation: "Removing the heavy weight tips the seesaw smoothly!",
+          points: 135
+        },
+        {
+          id: 18,
+          category: "Visual Observation",
+          difficulty: "Medium",
+          prompt: "Which face is flipped upside down? Tap the rotated one!",
+          mechanic: "tap-choice",
+          hint: "Check the orientation of each face carefully.",
+          explanation: "The upside-down face was rotated 180 degrees!",
+          points: 135
+        },
+        {
+          id: 19,
+          category: "Unexpected Solution",
+          difficulty: "Medium",
+          prompt: "No key! Hold the lock for 1.3 seconds to pop it open.",
+          mechanic: "long-press",
+          hint: "Press and hold on the lock without lifting your finger.",
+          explanation: "Holding the lock for 1.3s trips the hidden latch!",
+          points: 135
+        },
+        {
+          id: 20,
+          category: "Everyday Life",
+          difficulty: "Medium",
+          prompt: "Drag the toast onto the plate—avoid dropping it on the floor!",
+          mechanic: "drag-to-target",
+          hint: "Drop the toast onto the plate target.",
+          explanation: "The toast lands safely on the plate!",
+          points: 135
+        }
+      ];
+
+      const TEMPLATES = [
+        {
+          category: "Tricky Logic",
+          prompt: n => `Logic Trap #${n}: Tap the number that is NOT a multiple of 4.`,
+          hint: () => `Divide each choice by 4—one leaves a remainder.`,
+          explanation: () => `That number isn't divisible by 4, breaking the multiple-of-4 pattern!`,
+          mechanic: "tap-choice",
+          makeChoices: n => {
+            const nonMult = 4 * ((n % 7) + 2) + 2;
+            return [
+              { id: "a", label: String(4 * 3), correct: false, fill: "#cde8ff" },
+              { id: "b", label: String(nonMult), correct: true, fill: "#fff0a8" },
+              { id: "c", label: String(4 * 6), correct: false, fill: "#c9f2dc" }
+            ];
+          }
+        },
+        {
+          category: "Maths Challenge",
+          prompt: n => `Brain Math #${n}: Solve (${4 + (n % 6)} × 3) - ${1 + (n % 3)}.`,
+          hint: n => `Multiply ${4 + (n % 6)} by 3 first, then subtract ${1 + (n % 3)}.`,
+          explanation: n => `(${4 + (n % 6)} × 3) - ${1 + (n % 3)} = ${(4 + (n % 6)) * 3 - (1 + (n % 3))}!`,
+          mechanic: "tap-choice",
+          makeChoices: n => {
+            const sub = 1 + (n % 3);
+            const ans = (4 + (n % 6)) * 3 - sub;
+            return [
+              { id: "a", label: String(ans + sub), correct: false, fill: "#ffd1dc" },
+              { id: "b", label: String(ans), correct: true, fill: "#c9f2dc" },
+              { id: "c", label: String(ans - 2), correct: false, fill: "#cde8ff" }
+            ];
+          }
+        },
+        {
+          category: "Funny Riddle",
+          prompt: n => `Riddle #${n}: Scrub the magnifying glass over the hazy spot to read the clue!`,
+          hint: () => `Drag the 🔍 lens across the hazy spot until it clears completely.`,
+          explanation: () => `Scrubbing with the lens clears the haze and reveals CLUE!`,
+          mechanic: "drag-rub"
+        },
+        {
+          category: "Hidden Object",
+          prompt: n => `Hide & Seek #${n}: Slide the cover tag away to uncover the hidden gem!`,
+          hint: () => `Drag the SLIDE tag out of the way, then tap or uncover the gem.`,
+          explanation: () => `Sliding the tag uncovers the sparkling gem!`,
+          mechanic: "drag-reveal"
+        },
+        {
+          category: "Animal Puzzle",
+          prompt: n => `Pet Trick #${n}: Tap the turtle 5 times to cheer it past the finish!`,
+          hint: () => `Tap the turtle five times in a row.`,
+          explanation: () => `Five taps gave the turtle a winning boost!`,
+          mechanic: "multi-tap"
+        },
+        {
+          category: "Creative Thinking",
+          prompt: n => `Invent #${n}: Drag the battery onto the rocket to power it up!`,
+          hint: () => `Move the battery onto the rocket target.`,
+          explanation: () => `Powering up the rocket with the battery solves the puzzle!`,
+          mechanic: "drag-to-target"
+        },
+        {
+          category: "Object Manipulation",
+          prompt: n => `Clear Space #${n}: Drag the blocking note far away from the prize!`,
+          hint: () => `Pull the note well away from its starting position.`,
+          explanation: () => `Moving the note out of the way clears the path!`,
+          mechanic: "drag-out"
+        },
+        {
+          category: "Visual Observation",
+          prompt: n => `Spot It #${n}: Tap the face that is flipped upside down!`,
+          hint: () => `Inspect the rotation of each face carefully.`,
+          explanation: () => `That face was flipped upside down!`,
+          mechanic: "tap-choice",
+          makeChoices: () => [
+            { id: "a", label: "😊", correct: false, fill: "#fff0a8", rotate: "" },
+            { id: "b", label: "😊", correct: true, fill: "#ffd1dc", rotate: "rotate-180" },
+            { id: "c", label: "😄", correct: false, fill: "#cde8ff", rotate: "" }
+          ]
+        },
+        {
+          category: "Unexpected Solution",
+          prompt: n => `Tricky Twist #${n}: Press and hold the HOLD button for 1.3 seconds!`,
+          hint: () => `Keep holding the button down for over a second without letting go.`,
+          explanation: () => `Holding the button for 1.3s triggered the hidden switch!`,
+          mechanic: "long-press"
+        },
+        {
+          category: "Everyday Life",
+          prompt: n => `Daily Task #${n}: Drag the toothpaste onto the toothbrush!`,
+          hint: () => `Drop the paste onto the brush target.`,
+          explanation: () => `Toothbrush + toothpaste = ready to brush!`,
+          mechanic: "combine-pair"
+        }
+      ];
+
+      function generateLevel(id, totalCount = SaveSystem.TOTAL_LEVELS) {
+        const safeId = Math.max(1, Number(id) || 1);
+        const sig = SIGNATURE_LEVELS.find(l => l.id === safeId);
+        if (sig) return { ...sig };
+
+        const tpl = TEMPLATES[(safeId - 21 + TEMPLATES.length * 100) % TEMPLATES.length];
+        const ratio = safeId / Math.max(200, totalCount);
+        const difficulty =
+          ratio <= 0.225 ? "Easy" :
+          ratio <= 0.525 ? "Medium" :
+          ratio <= 0.775 ? "Hard" : "Expert";
+        const points =
+          difficulty === "Easy" ? 115 :
+          difficulty === "Medium" ? 140 :
+          difficulty === "Hard" ? 170 : 220;
+
+        return {
+          id: safeId,
+          category: tpl.category,
+          difficulty,
+          prompt: tpl.prompt(safeId),
+          mechanic: tpl.mechanic,
+          hint: tpl.hint(safeId),
+          explanation: tpl.explanation(safeId),
+          points,
+          choices: tpl.makeChoices ? tpl.makeChoices(safeId) : null
+        };
+      }
+
+      const ALL_LEVELS = Array.from({ length: SaveSystem.TOTAL_LEVELS }, (_, idx) =>
+        generateLevel(idx + 1, SaveSystem.TOTAL_LEVELS)
+      );
+
+      return { CATEGORIES, ALL_LEVELS, generateLevel, getLevelById: id => generateLevel(id, SaveSystem.TOTAL_LEVELS) };
+    })();
+
+    /* ========================================================================
+       7. PuzzleEngine – Document Pointer Drag + Multi-Mechanic Interactions
+       ======================================================================== */
+    const PuzzleEngine = (() => {
+      let currentLevel = null;
+      let isDailyMode = false;
+      let solved = false;
+      let tapCount = 0;
+      let holdTimer = null;
+      let holdDone = false;
+      let seqIdx = 0;
+      let rubAmt = 0;
+      let sumPicked = [];
+      let onSolvedCb = null;
+      let cleanupListeners = [];
+
+      function clearDocListeners() {
+        while (cleanupListeners.length) {
+          const fn = cleanupListeners.pop();
+          try { fn(); } catch (_) {}
+        }
+        clearTimeout(holdTimer);
+      }
+
+      function reset(level, daily, cb) {
+        clearDocListeners();
+        currentLevel = level;
+        isDailyMode = Boolean(daily);
+        onSolvedCb = cb;
+        solved = false;
+        tapCount = 0;
+        holdDone = false;
+        seqIdx = 0;
+        rubAmt = 0;
+        sumPicked = [];
+      }
+
+      function win(msg = "Awesome! Puzzle solved!") {
+        if (solved) return;
+        solved = true;
+        clearDocListeners();
+        SoundEngine.win();
+        SoundEngine.vibrate([30, 50, 40]);
+        AnimationSystem.burstCelebration(0.5, 0.36);
+        AnimationSystem.showToast(msg);
+        if (typeof onSolvedCb === "function") {
+          setTimeout(() => onSolvedCb(currentLevel, isDailyMode), 480);
+        }
+      }
+
+      function wrong(msg = "Not quite! Try another trick.") {
+        if (solved) return;
+        SoundEngine.wrong();
+        SoundEngine.vibrate([65]);
+        const stage = document.getElementById("puzzle-stage");
+        if (stage) {
+          stage.classList.remove("anim-shake");
+          void stage.offsetWidth;
+          stage.classList.add("anim-shake");
+        }
+        AnimationSystem.showToast(msg);
+      }
+
+      function rectsOverlap(a, b, pad = 14) {
+        return !(
+          a.right + pad < b.left ||
+          a.left - pad > b.right ||
+          a.bottom + pad < b.top ||
+          a.top - pad > b.bottom
+        );
+      }
+
+      function makeDraggable(el, stage, opts = {}) {
+        el.classList.add("draggable-obj");
+        el.style.position = "absolute";
+        if (el.style.left === "") el.style.left = "20px";
+        if (el.style.top === "") el.style.top = "20px";
+
+        let drag = null;
+
+        const onDown = e => {
+          if (solved) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          e.stopPropagation();
+          SoundEngine.unlock();
+          SoundEngine.pickup();
+
+          const curL = parseFloat(el.style.left);
+          const curT = parseFloat(el.style.top);
+          drag = {
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            origL: Number.isFinite(curL) ? curL : el.offsetLeft,
+            origT: Number.isFinite(curT) ? curT : el.offsetTop,
+            dist: 0
+          };
+          el.classList.add("is-dragging");
+        };
+
+        const onMove = e => {
+          if (!drag || drag.pointerId !== e.pointerId || solved) return;
+          e.preventDefault();
+          const dx = e.clientX - drag.startX;
+          const dy = e.clientY - drag.startY;
+          drag.dist = Math.hypot(dx, dy);
+
+          const sRect = stage.getBoundingClientRect();
+          const eRect = el.getBoundingClientRect();
+          const w = eRect.width || el.offsetWidth || 64;
+          const h = eRect.height || el.offsetHeight || 48;
+
+          const minX = opts.allowOutside ? -w * 0.45 : 6;
+          const maxX = opts.allowOutside ? Math.max(20, sRect.width - w * 0.55) : Math.max(6, sRect.width - w - 6);
+          const minY = opts.allowOutside ? -h * 0.45 : 6;
+          const maxY = opts.allowOutside ? Math.max(20, sRect.height - h * 0.55) : Math.max(6, sRect.height - h - 6);
+
+          const nx = Math.max(minX, Math.min(maxX, drag.origL + dx));
+          const ny = Math.max(minY, Math.min(maxY, drag.origT + dy));
+          el.style.left = `${nx}px`;
+          el.style.top = `${ny}px`;
+
+          if (typeof opts.onMove === "function") {
+            opts.onMove(nx, ny, drag.dist, el.getBoundingClientRect());
+          }
+        };
+
+        const onUp = e => {
+          if (!drag || drag.pointerId !== e.pointerId) return;
+          const moved = drag.dist;
+          drag = null;
+          el.classList.remove("is-dragging");
+          SoundEngine.drop();
+          if (!solved && typeof opts.onDrop === "function") {
+            opts.onDrop(el, moved);
+          }
+        };
+
+        el.addEventListener("pointerdown", onDown);
+        document.addEventListener("pointermove", onMove, { passive: false });
+        document.addEventListener("pointerup", onUp);
+        document.addEventListener("pointercancel", onUp);
+
+        cleanupListeners.push(() => {
+          el.removeEventListener("pointerdown", onDown);
+          document.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerup", onUp);
+          document.removeEventListener("pointercancel", onUp);
+        });
+      }
+
+      function renderScene(stage, level) {
+        clearDocListeners();
+        stage.innerHTML = "";
+        const id = level.id;
+
+        if (id === 1) {
+          stage.innerHTML = `
+            <div id="sun" class="tappable-obj absolute right-6 top-6 w-24 h-24 flex items-center justify-center">
+              <svg width="88" height="88" viewBox="0 0 92 92">
+                <circle cx="46" cy="46" r="22" fill="#ffd43b" stroke="#231f20" stroke-width="2.8"/>
+                <g stroke="#f59f00" stroke-width="3" stroke-linecap="round">
+                  <line x1="46" y1="6" x2="46" y2="16"/><line x1="46" y1="76" x2="46" y2="86"/>
+                  <line x1="6" y1="46" x2="16" y2="46"/><line x1="76" y1="46" x2="86" y2="46"/>
+                  <line x1="18" y1="18" x2="25" y2="25"/><line x1="67" y1="67" x2="74" y2="74"/>
+                  <line x1="74" y1="18" x2="67" y2="25"/><line x1="25" y1="67" x2="18" y2="74"/>
+                </g>
+                <circle cx="39" cy="44" r="2.5" fill="#231f20"/><circle cx="53" cy="44" r="2.5" fill="#231f20"/>
+                <path d="M40 51 Q46 57 52 51" fill="none" stroke="#231f20" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div id="cloud1" style="left:125px; top:24px;" class="w-32 h-18 flex items-center justify-center">
+              <svg width="126" height="72" viewBox="0 0 140 80">
+                <path d="M32 62 H108 C120 62 128 54 128 43 C128 33 120 26 110 25 C106 14 95 8 83 10 C75 11 69 16 66 22 C60 18 52 17 45 21 C38 25 35 33 36 40 C25 41 18 48 18 56 C18 60 24 62 32 62 Z" fill="#cde8ff" stroke="#231f20" stroke-width="2.8" stroke-linejoin="round"/>
+                <text x="70" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#231f20">CLOUD 1</text>
+              </svg>
+            </div>
+            <div id="cloud2" style="left:140px; top:48px;" class="w-32 h-18 flex items-center justify-center">
+              <svg width="126" height="72" viewBox="0 0 140 80">
+                <path d="M32 62 H108 C120 62 128 54 128 43 C128 33 120 26 110 25 C106 14 95 8 83 10 C75 11 69 16 66 22 C60 18 52 17 45 21 C38 25 35 33 36 40 C25 41 18 48 18 56 C18 60 24 62 32 62 Z" fill="#ffd1dc" stroke="#231f20" stroke-width="2.8" stroke-linejoin="round"/>
+                <text x="70" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#231f20">CLOUD 2</text>
+              </svg>
+            </div>
+          `;
+          const c1 = stage.querySelector("#cloud1");
+          const c2 = stage.querySelector("#cloud2");
+          const sun = stage.querySelector("#sun");
+          const checkBothClear = () => {
+            const sRect = sun.getBoundingClientRect();
+            const clear1 = !rectsOverlap(c1.getBoundingClientRect(), sRect, -12);
+            const clear2 = !rectsOverlap(c2.getBoundingClientRect(), sRect, -12);
+            if (clear1 && clear2) win("Both clouds moved! Sunshine!");
+            else AnimationSystem.showToast(clear1 ? "Move the second cloud too!" : "Move the first cloud away!");
+          };
+          makeDraggable(c1, stage, { onDrop: checkBothClear });
+          makeDraggable(c2, stage, { onDrop: checkBothClear });
+          return;
+        }
+
+        if (id === 2) {
+          stage.innerHTML = `
+            <div class="h-full w-full flex items-center justify-around px-3">
+              <button data-b="leaky" class="tappable-obj flex flex-col items-center p-2.5 rounded-xl border-2 border-[#231f20] bg-[#fff0a8]">
+                <svg width="90" height="98" viewBox="0 0 96 106">
+                  <path d="M22 24 H74 L66 86 H30 Z" fill="#cde8ff" stroke="#231f20" stroke-width="2.6" stroke-linejoin="round"/>
+                  <ellipse cx="48" cy="24" rx="26" ry="6" fill="#90caf9" stroke="#231f20" stroke-width="2.4"/>
+                  <circle cx="58" cy="79" r="5.5" fill="#4b2b18" stroke="#231f20" stroke-width="2"/>
+                  <path d="M58 87 Q54 95 58 100 Q62 95 58 87 Z" fill="#4dabf7"/>
+                </svg>
+                <span class="text-xs font-extrabold mt-1">Tall Bucket</span>
+              </button>
+              <button data-b="solid" class="tappable-obj flex flex-col items-center p-2.5 rounded-xl border-2 border-[#231f20] bg-[#c9f2dc]">
+                <svg width="90" height="98" viewBox="0 0 96 106">
+                  <path d="M20 34 H76 L69 86 H27 Z" fill="#ffdec2" stroke="#231f20" stroke-width="2.6" stroke-linejoin="round"/>
+                  <ellipse cx="48" cy="34" rx="28" ry="6" fill="#74c0fc" stroke="#231f20" stroke-width="2.4"/>
+                </svg>
+                <span class="text-xs font-extrabold mt-1">Wide Bucket</span>
+              </button>
+            </div>
+          `;
+          stage.querySelectorAll("[data-b]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              SoundEngine.tap();
+              if (btn.dataset.b === "solid") win("Smart! The tall one had a hole!");
+              else wrong("Water leaks right out of that hole!");
+            });
+          });
+          return;
+        }
+
+        if (id === 3) {
+          stage.innerHTML = `
+            <div class="h-full w-full grid grid-cols-2 gap-2.5 p-3 place-items-center">
+              <button data-k="door" class="tappable-obj w-full h-24 rounded-xl border-2 border-[#231f20] bg-[#ffdec2] flex flex-col items-center justify-center">
+                <span class="text-2xl">🚪</span><span class="text-xs font-extrabold mt-1">Door</span>
+              </button>
+              <button data-k="keyboard" class="tappable-obj w-full h-24 rounded-xl border-2 border-[#231f20] bg-[#cde8ff] flex flex-col items-center justify-center">
+                <span class="text-2xl">⌨️</span><span class="text-xs font-extrabold mt-1">Keyboard</span>
+              </button>
+              <button data-k="chest" class="tappable-obj w-full h-24 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] flex flex-col items-center justify-center">
+                <span class="text-2xl">🧰</span><span class="text-xs font-extrabold mt-1">Toolbox</span>
+              </button>
+              <button data-k="map" class="tappable-obj w-full h-24 rounded-xl border-2 border-[#231f20] bg-[#ffd1dc] flex flex-col items-center justify-center">
+                <span class="text-2xl">🗺️</span><span class="text-xs font-extrabold mt-1">Map</span>
+              </button>
+            </div>
+          `;
+          stage.querySelectorAll("[data-k]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              SoundEngine.tap();
+              if (btn.dataset.k === "keyboard") win("Correct! Keys + Spacebar!");
+              else wrong("Try another riddle option!");
+            });
+          });
+          return;
+        }
+
+        if (id === 4) {
+          stage.innerHTML = `
+            <div id="star4" class="tappable-obj absolute left-10 top-12 w-20 h-20 flex items-center justify-center">
+              <svg width="66" height="66" viewBox="0 0 72 72">
+                <polygon points="36,6 45,25 66,28 51,43 55,64 36,54 17,64 21,43 6,28 27,25" fill="#ffd43b" stroke="#231f20" stroke-width="2.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div id="decoy4" style="left:64px; top:38px;" class="w-28 h-16 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] flex flex-col items-center justify-center shadow">
+              <span class="text-[11px] font-black">NOTE</span>
+              <span class="text-[9px] font-bold">Move me!</span>
+            </div>
+            <div id="flap4" style="left:28px; top:20px;" class="w-32 h-20 rounded-xl border-2 border-[#231f20] bg-[#ffd1dc] flex flex-col items-center justify-center shadow">
+              <span class="text-xs font-black">PINK FLAP</span>
+              <span class="text-[10px] font-bold">Drag away!</span>
+            </div>
+          `;
+          const flap = stage.querySelector("#flap4");
+          const decoy = stage.querySelector("#decoy4");
+          const star = stage.querySelector("#star4");
+          const checkStar = () => {
+            const sRect = star.getBoundingClientRect();
+            const fClear = !rectsOverlap(flap.getBoundingClientRect(), sRect, -8);
+            const dClear = !rectsOverlap(decoy.getBoundingClientRect(), sRect, -8);
+            if (fClear && dClear) win("You uncovered and found the hidden star!");
+            else AnimationSystem.showToast("Slide both covers off the star!");
+          };
+          star.addEventListener("click", checkStar);
+          makeDraggable(flap, stage, { onDrop(_, dist) { if (dist > 22) checkStar(); } });
+          makeDraggable(decoy, stage, { onDrop(_, dist) { if (dist > 22) checkStar(); } });
+          return;
+        }
+
+        if (id === 5) {
+          stage.innerHTML = `
+            <div class="absolute left-4 top-4 flex flex-col items-center pointer-events-none">
+              ${DoodleArt.mascotSVG("happy", 74)}
+              <span class="text-[11px] font-extrabold bg-[#fff0a8] px-2 rounded-full border border-[#231f20]">Puppy</span>
+            </div>
+            <div id="bowl5" class="absolute right-5 bottom-5 w-24 h-14 rounded-b-3xl border-2 border-[#231f20] bg-[#cde8ff] flex items-center justify-center text-xs font-black">
+              BOWL
+            </div>
+            <div id="rock5" style="left:112px; bottom:22px;" class="px-3 py-2 rounded-xl border-2 border-[#231f20] bg-[#d8dee9] text-xs font-black">
+              🪨 ROCK
+            </div>
+            <div id="bone5" style="left:122px; top:26px;" class="px-3 py-2 rounded-xl border-2 border-[#231f20] bg-[#fffdf7] text-xs font-black">
+              🦴 BONE
+            </div>
+          `;
+          const bone = stage.querySelector("#bone5");
+          const rock = stage.querySelector("#rock5");
+          const bowl = stage.querySelector("#bowl5");
+          makeDraggable(bone, stage, {
+            onDrop() {
+              if (rectsOverlap(bone.getBoundingClientRect(), bowl.getBoundingClientRect(), 16)) win("Yum! Puppy loves the bone!");
+              else AnimationSystem.showToast("Drop the BONE onto the bowl!");
+            }
+          });
+          makeDraggable(rock, stage, {
+            onDrop() {
+              if (rectsOverlap(rock.getBoundingClientRect(), bowl.getBoundingClientRect(), 14)) wrong("Ouch! That's a rock, not a bone!");
+            }
+          });
+          return;
+        }
+
+        if (id === 6) {
+          stage.innerHTML = `
+            <div id="sock6" class="absolute right-6 top-7 w-24 h-24 rounded-2xl border-2 border-[#231f20] bg-[#ffdec2] flex flex-col items-center justify-center">
+              <span class="text-2xl">🪔</span><span class="text-[10px] font-black">SOCKET</span>
+            </div>
+            <div id="badBulb6" style="left:110px; bottom:24px;" class="px-2.5 py-2 rounded-xl border-2 border-[#231f20] bg-[#ffd1dc] flex flex-col items-center">
+              <span class="text-xl">💥</span><span class="text-[10px] font-black">CRACKED</span>
+            </div>
+            <div id="bulb6" style="left:22px; bottom:24px;" class="w-16 h-16 flex items-center justify-center">
+              ${DoodleArt.bulbSVG(46)}
+            </div>
+          `;
+          const bulb = stage.querySelector("#bulb6");
+          const badBulb = stage.querySelector("#badBulb6");
+          const sock = stage.querySelector("#sock6");
+          makeDraggable(bulb, stage, {
+            onDrop() {
+              if (rectsOverlap(bulb.getBoundingClientRect(), sock.getBoundingClientRect(), 16)) win("Bright idea! Working bulb powered on!");
+              else AnimationSystem.showToast("Drag the working bulb onto the socket!");
+            }
+          });
+          makeDraggable(badBulb, stage, {
+            onDrop() {
+              if (rectsOverlap(badBulb.getBoundingClientRect(), sock.getBoundingClientRect(), 14)) wrong("That bulb is cracked—try the good one!");
+            }
+          });
+          return;
+        }
+
+        if (id === 7) {
+          stage.innerHTML = `
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="text-6xl font-black text-[#e54857]">7</span>
+            </div>
+            <div id="smudge7" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-24 rounded-full bg-[#374151] border-2 border-[#231f20] flex items-center justify-center text-white text-xs font-bold pointer-events-none">
+              HEAVY SMUDGE
+            </div>
+            <div id="eraser7" style="left:22px; bottom:18px;" class="px-3 py-2 rounded-lg border-2 border-[#231f20] bg-[#ffd1dc] text-xs font-black">
+              ERASER
+            </div>
+          `;
+          const eraser = stage.querySelector("#eraser7");
+          const smudge = stage.querySelector("#smudge7");
+          makeDraggable(eraser, stage, {
+            onMove(_, __, dist) {
+              if (rectsOverlap(eraser.getBoundingClientRect(), smudge.getBoundingClientRect(), 12)) {
+                rubAmt = Math.min(100, rubAmt + 7 + dist * 0.03);
+                smudge.style.opacity = String(Math.max(0, 1 - rubAmt / 92));
+                if (rubAmt >= 88) {
+                  smudge.style.display = "none";
+                  win("Smudge gone! The number is 7!");
+                }
+              }
+            }
+          });
+          return;
+        }
+
+        if (id === 8) {
+          stage.innerHTML = `
+            <div class="h-full w-full flex items-center justify-around px-3">
+              <button data-f="a1" class="tappable-obj p-3 rounded-2xl border-2 border-[#231f20] bg-[#fffdf7] text-3xl">🍎</button>
+              <button data-f="tom" class="tappable-obj p-3 rounded-2xl border-2 border-[#231f20] bg-[#fffdf7] text-3xl">🍅</button>
+              <button data-f="a2" class="tappable-obj p-3 rounded-2xl border-2 border-[#231f20] bg-[#fffdf7] text-3xl">🍏</button>
+            </div>
+          `;
+          stage.querySelectorAll("[data-f]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              SoundEngine.tap();
+              if (btn.dataset.f === "tom") win("Sharp eyes! That's the tomato!");
+              else wrong("That one is an apple!");
+            });
+          });
+          return;
+        }
+
+        if (id === 9) {
+          stage.innerHTML = `
+            <div class="absolute right-5 top-6 px-3 py-1.5 rounded-full border-2 border-[#231f20] bg-[#c9f2dc] text-xs font-black">
+              Lily Pad ★
+            </div>
+            <button id="decoy9" class="tappable-obj absolute right-8 bottom-6 px-2.5 py-1.5 rounded-xl border-2 border-[#231f20] bg-[#ffd1dc] text-xs font-black">
+              🐛 Decoy
+            </button>
+            <button id="frog9" style="left:24px; bottom:22px;" class="tappable-obj absolute p-2.5 rounded-2xl border-2 border-[#231f20] bg-[#fff0a8] flex flex-col items-center">
+              <span class="text-4xl">🐸</span>
+              <span id="frog9-lbl" class="text-[11px] font-black mt-0.5">Taps: 0/5</span>
+            </button>
+          `;
+          const frog = stage.querySelector("#frog9");
+          const decoy = stage.querySelector("#decoy9");
+          const lbl = stage.querySelector("#frog9-lbl");
+          decoy.addEventListener("click", () => wrong("That's a decoy bug! Tap the frog 5 times."));
+          frog.addEventListener("click", () => {
+            if (solved) return;
+            SoundEngine.tap();
+            tapCount += 1;
+            lbl.textContent = `Taps: ${tapCount}/5`;
+            frog.style.transform = `translate(${tapCount * 20}px, ${-tapCount * 11}px)`;
+            if (tapCount >= 5) win("Five hops! Lily pad reached!");
+          });
+          return;
+        }
+
+        if (id === 10) {
+          stage.innerHTML = `
+            <div class="absolute inset-x-0 top-2 flex justify-around text-xs opacity-75 pointer-events-none">
+              <span>💧</span><span>💧</span><span>💧</span><span>💧</span>
+            </div>
+            <div id="duck10" class="absolute left-1/2 -translate-x-1/2 bottom-5 flex flex-col items-center">
+              <span class="text-4xl">🐥</span>
+              <span class="text-[11px] font-black bg-[#fff0a8] px-2 rounded-full border border-[#231f20]">Duckling</span>
+            </div>
+            <div id="umb10" style="left:22px; top:26px;" class="px-3 py-2 rounded-xl border-2 border-[#231f20] bg-[#cde8ff] text-2xl">
+              ☂️
+            </div>
+          `;
+          const umb = stage.querySelector("#umb10");
+          const duck = stage.querySelector("#duck10");
+          makeDraggable(umb, stage, {
+            onDrop() {
+              if (rectsOverlap(umb.getBoundingClientRect(), duck.getBoundingClientRect(), 18)) win("Dry and cozy! Great shelter!");
+              else AnimationSystem.showToast("Move the umbrella over the duckling!");
+            }
+          });
+          return;
+        }
+
+        if (id === 11) {
+          const seq = ["2", "4", "7", "9"];
+          stage.innerHTML = `
+            <div class="h-full w-full flex flex-col items-center justify-center gap-3 p-3">
+              <div id="s11-msg" class="text-xs font-black px-3 py-1 rounded-full bg-[#fff0a8] border border-[#231f20]">
+                Tap smallest first (2)
+              </div>
+              <div class="flex gap-2.5 flex-wrap justify-center">
+                ${["9", "2", "7", "4"].map(n => `
+                  <button data-s11="${n}" class="tappable-obj w-14 h-14 rounded-2xl border-2 border-[#231f20] bg-[#cde8ff] text-xl font-black">${n}</button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+          const msg = stage.querySelector("#s11-msg");
+          stage.querySelectorAll("[data-s11]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (solved) return;
+              SoundEngine.tap();
+              if (btn.dataset.s11 === seq[seqIdx]) {
+                btn.style.background = "#c9f2dc";
+                seqIdx += 1;
+                if (seqIdx >= seq.length) win("2 → 4 → 7 → 9! Exact order!");
+                else msg.textContent = `Next: ${seq[seqIdx]}`;
+              } else {
+                seqIdx = 0;
+                stage.querySelectorAll("[data-s11]").forEach(b => (b.style.background = "#cde8ff"));
+                msg.textContent = "Tap smallest first (2)";
+                wrong("Wrong order! Reset back to 2.");
+              }
+            });
+          });
+          return;
+        }
+
+        if (id === 12) {
+          stage.innerHTML = `
+            <div class="h-full w-full flex flex-col justify-between p-3">
+              <div id="sum12-box" class="mx-auto px-4 py-2 rounded-2xl border-2 border-dashed border-[#231f20] bg-[#fff0a8] text-xs font-black">
+                PICK TWO THAT SUM TO 12
+              </div>
+              <div class="flex justify-around gap-2 flex-wrap">
+                ${[5, 8, 7, 3, 9].map(n => `
+                  <button data-n12="${n}" class="tappable-obj w-13 h-13 px-3 py-2 rounded-xl border-2 border-[#231f20] bg-[#cde8ff] text-lg font-black">${n}</button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+          const box = stage.querySelector("#sum12-box");
+          stage.querySelectorAll("[data-n12]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (solved) return;
+              SoundEngine.tap();
+              const val = Number(btn.dataset.n12);
+              sumPicked.push(val);
+              btn.style.background = "#c9f2dc";
+              box.textContent = `Picked: ${sumPicked.join(" + ")}`;
+              if (sumPicked.length === 2) {
+                if (sumPicked[0] + sumPicked[1] === 12) {
+                  win(`${sumPicked[0]} + ${sumPicked[1]} = 12!`);
+                } else {
+                  const total = sumPicked[0] + sumPicked[1];
+                  sumPicked = [];
+                  stage.querySelectorAll("[data-n12]").forEach(b => (b.style.background = "#cde8ff"));
+                  box.textContent = "PICK TWO THAT SUM TO 12";
+                  wrong(`${total} isn't 12! Try another pair.`);
+                }
+              }
+            });
+          });
+          return;
+        }
+
+        if (id === 14) {
+          stage.innerHTML = `
+            <div id="key14" class="tappable-obj absolute right-14 top-12 flex flex-col items-center">
+              <span class="text-3xl">🔑</span><span class="text-[10px] font-black">KEY</span>
+            </div>
+            <div id="cac14" style="left:105px; top:22px;" class="w-24 h-24 rounded-2xl border-2 border-[#231f20] bg-[#c9f2dc] flex flex-col items-center justify-center">
+              <span class="text-3xl">🌵</span><span class="text-[10px] font-black">SLIDE</span>
+            </div>
+          `;
+          const cac = stage.querySelector("#cac14");
+          const keyEl = stage.querySelector("#key14");
+          keyEl.addEventListener("click", () => {
+            if (!rectsOverlap(cac.getBoundingClientRect(), keyEl.getBoundingClientRect(), -6)) win("Found the hidden key!");
+          });
+          makeDraggable(cac, stage, {
+            onDrop(_, dist) {
+              if (dist > 25 && !rectsOverlap(cac.getBoundingClientRect(), keyEl.getBoundingClientRect(), -8)) {
+                win("Key uncovered behind the cactus!");
+              }
+            }
+          });
+          return;
+        }
+
+        if (id === 15 || id === 19 || level.mechanic === "long-press") {
+          const isLock = id === 19;
+          const holdMs = id === 15 ? 1400 : 1300;
+          stage.innerHTML = `
+            <div class="h-full w-full flex flex-col items-center justify-center">
+              <button id="hold-target" class="tappable-obj px-6 py-4 rounded-2xl border-2 border-[#231f20] bg-[#ffdec2] flex flex-col items-center">
+                <span class="text-4xl">${isLock ? "🔒" : "🦉"}</span>
+                <span id="hold-lbl" class="text-xs font-black mt-1">Hold ${(holdMs / 1000).toFixed(1)}s</span>
+              </button>
+            </div>
+          `;
+          const btn = stage.querySelector("#hold-target");
+          const lbl = stage.querySelector("#hold-lbl");
+          btn.addEventListener("pointerdown", () => {
+            if (solved) return;
+            SoundEngine.pickup();
+            lbl.textContent = "Keep holding...";
+            holdTimer = setTimeout(() => {
+              holdDone = true;
+              win(isLock ? "Unlocked by holding!" : "Wide awake!");
+            }, holdMs);
+          });
+          const cancel = () => {
+            clearTimeout(holdTimer);
+            if (!holdDone && !solved) {
+              lbl.textContent = `Hold ${(holdMs / 1000).toFixed(1)}s`;
+              AnimationSystem.showToast("Hold slightly longer without letting go!");
+            }
+          };
+          btn.addEventListener("pointerup", cancel);
+          btn.addEventListener("pointerleave", cancel);
+          btn.addEventListener("pointercancel", cancel);
+          return;
+        }
+
+        if (id === 16 || id === 20 || level.mechanic === "drag-to-target" || level.mechanic === "combine-pair") {
+          const targetEmoji = id === 16 ? "🕯️" : id === 20 ? "🍽️" : level.mechanic === "combine-pair" ? "🪥" : "🚀";
+          const dragEmoji = id === 16 ? "🔥" : id === 20 ? "🍞" : level.mechanic === "combine-pair" ? "🧴" : "🔋";
+          stage.innerHTML = `
+            <div id="drop-zone" class="absolute right-8 top-8 w-24 h-24 rounded-2xl border-2 border-[#231f20] bg-[#c9f2dc] flex flex-col items-center justify-center">
+              <span class="text-3xl">${targetEmoji}</span><span class="text-[10px] font-black">TARGET</span>
+            </div>
+            <div id="drag-piece" style="left:24px; bottom:24px;" class="px-3.5 py-2.5 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] text-2xl">
+              ${dragEmoji}
+            </div>
+          `;
+          const piece = stage.querySelector("#drag-piece");
+          const zone = stage.querySelector("#drop-zone");
+          makeDraggable(piece, stage, {
+            onDrop() {
+              if (rectsOverlap(piece.getBoundingClientRect(), zone.getBoundingClientRect(), 16)) win("Spot on! Combined & solved!");
+              else AnimationSystem.showToast("Drag onto the target!");
+            }
+          });
+          return;
+        }
+
+        if (id === 17 || level.mechanic === "drag-out") {
+          stage.innerHTML = `
+            <div class="absolute right-10 top-12 flex flex-col items-center">
+              <span class="text-3xl">🌟</span><span class="text-[10px] font-black">PRIZE</span>
+            </div>
+            <div id="out-piece" style="left:108px; top:32px;" class="px-3.5 py-2.5 rounded-xl border-2 border-[#231f20] bg-[#ffdec2] text-xs font-black">
+              ${id === 17 ? "⚖️ 50kg" : "🗞️ MOVE"}
+            </div>
+          `;
+          const piece = stage.querySelector("#out-piece");
+          makeDraggable(piece, stage, {
+            allowOutside: true,
+            onDrop(_, dist) {
+              if (dist > 34) win("Cleared out of the way!");
+              else AnimationSystem.showToast("Drag it further away!");
+            }
+          });
+          return;
+        }
+
+        if (level.mechanic === "drag-reveal") {
+          stage.innerHTML = `
+            <div id="rev-gem" class="tappable-obj absolute right-12 top-12 flex flex-col items-center">
+              <span class="text-4xl">💎</span><span class="text-[10px] font-black">GEM</span>
+            </div>
+            <div id="rev-tag" style="left:106px; top:24px;" class="w-28 h-24 rounded-2xl border-2 border-[#231f20] bg-[#cde8ff] flex flex-col items-center justify-center shadow">
+              <span class="text-2xl">🏷️</span><span class="text-[10px] font-black">SLIDE</span>
+            </div>
+          `;
+          const tag = stage.querySelector("#rev-tag");
+          const gem = stage.querySelector("#rev-gem");
+          gem.addEventListener("click", () => {
+            if (!rectsOverlap(tag.getBoundingClientRect(), gem.getBoundingClientRect(), -6)) win("Hidden gem found!");
+          });
+          makeDraggable(tag, stage, {
+            onDrop(_, dist) {
+              if (dist > 26 && !rectsOverlap(tag.getBoundingClientRect(), gem.getBoundingClientRect(), -8)) {
+                win("Hidden gem uncovered!");
+              }
+            }
+          });
+          return;
+        }
+
+        if (level.mechanic === "drag-rub") {
+          stage.innerHTML = `
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="text-3xl font-black tracking-widest text-[#231f20]">CLUE</span>
+            </div>
+            <div id="fog-box" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-16 rounded-2xl bg-[#d8dee9] border-2 border-dashed border-[#231f20] flex items-center justify-center text-xs font-black pointer-events-none">
+              HAZY SPOT
+            </div>
+            <div id="lens-box" style="left:22px; bottom:18px;" class="w-14 h-14 rounded-full border-2 border-[#231f20] bg-[#fff0a8] flex items-center justify-center text-2xl">
+              🔍
+            </div>
+          `;
+          const lens = stage.querySelector("#lens-box");
+          const fog = stage.querySelector("#fog-box");
+          makeDraggable(lens, stage, {
+            onMove(_, __, dist) {
+              if (rectsOverlap(lens.getBoundingClientRect(), fog.getBoundingClientRect(), 12)) {
+                rubAmt = Math.min(100, rubAmt + 10 + dist * 0.04);
+                fog.style.opacity = String(Math.max(0, 1 - rubAmt / 75));
+                if (rubAmt >= 70) {
+                  fog.style.display = "none";
+                  win("Clue revealed!");
+                }
+              }
+            }
+          });
+          return;
+        }
+
+        if (level.mechanic === "multi-tap") {
+          stage.innerHTML = `
+            <div class="h-full w-full flex flex-col items-center justify-center">
+              <button id="mt-btn" class="tappable-obj px-6 py-4 rounded-2xl border-2 border-[#231f20] bg-[#c9f2dc] flex flex-col items-center">
+                <span class="text-4xl">🐢</span>
+                <span id="mt-lbl" class="text-xs font-black mt-1">Tap 5 times (0/5)</span>
+              </button>
+            </div>
+          `;
+          const btn = stage.querySelector("#mt-btn");
+          const lbl = stage.querySelector("#mt-lbl");
+          btn.addEventListener("click", () => {
+            if (solved) return;
+            SoundEngine.tap();
+            tapCount += 1;
+            lbl.textContent = `Tap 5 times (${tapCount}/5)`;
+            if (tapCount >= 5) win("Five taps! Nice!");
+          });
+          return;
+        }
+
+        const choices = Array.isArray(level.choices)
+          ? level.choices
+          : [
+              { id: "c1", label: "Option A", correct: false, fill: "#cde8ff" },
+              { id: "c2", label: "Option B", correct: true, fill: "#c9f2dc" },
+              { id: "c3", label: "Option C", correct: false, fill: "#fff0a8" }
+            ];
+
+        stage.innerHTML = `
+          <div class="h-full w-full flex flex-col items-center justify-center gap-3 p-3">
+            <span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#fffdf7] border border-[#231f20]">
+              ${level.category}
+            </span>
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              ${choices.map(ch => `
+                <button data-ch="${ch.id}" style="background:${ch.fill};" class="tappable-obj min-w-[74px] px-4 py-3 rounded-2xl border-2 border-[#231f20] text-lg font-black ${ch.rotate || ""}">
+                  ${ch.label}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll("[data-ch]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            SoundEngine.tap();
+            const item = choices.find(c => c.id === btn.dataset.ch);
+            if (item && item.correct) win("Clever choice! Solved!");
+            else wrong("Not that one! Try again.");
+          });
+        });
+      }
+
+      return { reset, renderScene };
+    })();
+
+    /* ========================================================================
+       8. UIController – Screens, Modals, Ad Break & Hint Flow
+       ======================================================================== */
+    const UIController = (() => {
+      let activeAdTimer = null;
+
+      const screenRoot = () => document.getElementById("screen-root");
+      const modalRoot = () => document.getElementById("modal-root");
+      const adModalRoot = () => document.getElementById("ad-modal");
+
+      function buildSpiral() {
+        const strip = document.getElementById("spiral-strip");
+        if (!strip) return;
+        strip.innerHTML = Array.from({ length: 11 }, () => `
+          <div class="spiral-hole-slot">
+            <div class="spiral-ring"></div>
+            <div class="spiral-punch"></div>
+          </div>
+        `).join("");
+      }
+
+      function closeModal() {
+        const root = modalRoot();
+        if (!root) return;
+        root.classList.add("hidden");
+        root.innerHTML = "";
+      }
+
+      function closeAdModal() {
+        clearInterval(activeAdTimer);
+        activeAdTimer = null;
+        const adRoot = adModalRoot();
+        if (!adRoot) return;
+        const slot = adRoot.querySelector("#ad-modal-slot");
+        if (slot) slot.innerHTML = "";
+        adRoot.classList.add("hidden");
+        adRoot.innerHTML = "";
+      }
+
+      function openModal(html) {
+        const root = modalRoot();
+        if (!root) return;
+        root.innerHTML = `
+          <div class="anim-pop w-full max-w-sm rounded-2xl border-[2.5px] border-[#231f20] bg-[#fcfaf2] p-4 shadow-[0_7px_0_#231f20]">
+            ${html}
+          </div>
+        `;
+        root.classList.remove("hidden");
+      }
+
+      function openAdModal(html) {
+        clearInterval(activeAdTimer);
+        activeAdTimer = null;
+        const adRoot = adModalRoot();
+        if (!adRoot) return;
+        adRoot.innerHTML = `
+          <div class="anim-pop w-full max-w-sm rounded-2xl border-[2.5px] border-[#231f20] bg-[#fcfaf2] p-4 shadow-[0_7px_0_#231f20]">
+            ${html}
+          </div>
+        `;
+        adRoot.classList.remove("hidden");
+      }
+
+      function renderHome() {
+        closeModal();
+        closeAdModal();
+        AdManager.showBanner("home");
+        const st = SaveSystem.state;
+
+        screenRoot().innerHTML = `
+          <div class="anim-page flex-1 min-h-0 flex flex-col justify-between px-4 pt-2 pb-2.5">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button id="h-sfx" class="sketch-btn btn-cream px-2.5 py-1.5 text-xs">
+                  <span>${st.settings.soundFx ? "🔊 SFX" : "🔇 SFX"}</span>
+                </button>
+                <button id="h-bgm" class="sketch-btn btn-cream px-2.5 py-1.5 text-xs">
+                  <span>${st.settings.bgm ? "🎵 Tune ON" : "🎵 Tune OFF"}</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] text-xs font-black">
+                ${DoodleArt.coinSVG(17)}
+                <span>${st.coins}</span>
+                <span class="opacity-60">·</span>
+                <span>💡 ${st.hintsUsed}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center my-0.5">
+              <div class="px-5 py-2 rounded-2xl border-[2.5px] border-[#231f20] bg-[#fff0a8] shadow-[0_5px_0_#231f20] -rotate-1">
+                <span class="block text-[10px] font-black uppercase tracking-widest text-center text-[#ab2936]">
+                  200 Tricky Notebook Puzzles
+                </span>
+                <h1 class="font-display text-4xl font-bold tracking-tight text-[#231f20] leading-none mt-0.5">
+                  BRAIN <span class="text-[#e54857]">IQ</span>
+                </h1>
+              </div>
+
+              <div id="h-mascot" class="tappable-obj anim-float mt-1.5 flex flex-col items-center">
+                ${DoodleArt.mascotSVG("happy", 90)}
+                <span class="font-hand text-sm font-bold text-[#4b5568] -mt-1">Tap buddy for a fun tip!</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center px-2 py-2 rounded-xl border-2 border-[#231f20] bg-[#cde8ff]/55">
+              <div>
+                <div class="text-[10px] font-bold uppercase opacity-75">Current</div>
+                <div class="text-sm font-black">Lv.${st.currentLevel}</div>
+              </div>
+              <div class="border-x border-[#231f20]/25">
+                <div class="text-[10px] font-bold uppercase opacity-75">Solved</div>
+                <div class="text-sm font-black">${st.completedLevels.length}/200</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold uppercase opacity-75">Score</div>
+                <div class="text-sm font-black">${st.score}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 mt-1.5">
+              <button id="h-play" class="sketch-btn btn-red font-display w-full py-3 text-xl">
+                <span>▶ PLAY LEVEL ${st.currentLevel}</span>
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="h-daily" class="sketch-btn btn-yellow py-2.5 px-2 text-xs">
+                  <span>📅 Daily Challenge</span>
+                </button>
+                <button id="h-levels" class="sketch-btn btn-sky py-2.5 px-2 text-xs">
+                  <span>🗂️ Levels (200)</span>
+                </button>
+              </div>
+              <button id="h-settings" class="sketch-btn btn-cream w-full py-2 text-xs">
+                <span>⚙️ Settings & Reset</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("h-sfx").addEventListener("click", () => {
+          SaveSystem.state.settings.soundFx = !SaveSystem.state.settings.soundFx;
+          SaveSystem.save();
+          if (SaveSystem.state.settings.soundFx) SoundEngine.tap();
+          renderHome();
+        });
+
+        document.getElementById("h-bgm").addEventListener("click", () => {
+          SaveSystem.state.settings.bgm = !SaveSystem.state.settings.bgm;
+          SaveSystem.save();
+          SoundEngine.syncBgm();
+          if (SaveSystem.state.settings.bgm) SoundEngine.unlock();
+          SoundEngine.tap();
+          renderHome();
+        });
+
+        document.getElementById("h-mascot").addEventListener("click", () => {
+          SoundEngine.pickup();
+          AnimationSystem.showToast("Drag, tap, hold, or think outside the box!");
+        });
+
+        document.getElementById("h-play").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          renderGameplay(SaveSystem.state.currentLevel, false);
+        });
+
+        document.getElementById("h-daily").addEventListener("click", () => {
+          SoundEngine.tap();
+          openDailyModal();
+        });
+
+        document.getElementById("h-levels").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          renderLevels();
+        });
+
+        document.getElementById("h-settings").addEventListener("click", () => {
+          SoundEngine.tap();
+          openSettingsModal();
+        });
+      }
+
+      function renderGameplay(levelId, isDaily = false) {
+        closeModal();
+        closeAdModal();
+        AdManager.hideBanner();
+        const level = LevelGenerator.getLevelById(levelId);
+        const st = SaveSystem.state;
+        const alreadySolved = isDaily
+          ? st.dailyChallenge.completedDate === SaveSystem.getTodayKey()
+          : st.completedLevels.includes(level.id) || st.adSkippedLevels.includes(level.id);
+
+        screenRoot().innerHTML = `
+          <div class="anim-page flex-1 min-h-0 flex flex-col justify-between px-3 pt-1.5 pb-2 gap-2">
+            <div class="flex items-center justify-between gap-1.5 flex-shrink-0">
+              <button id="g-menu" class="sketch-btn btn-cream w-10 h-10 p-0 text-base font-black" aria-label="Menu">⋮</button>
+              <div class="px-2.5 py-1 rounded-xl border-2 border-[#231f20] bg-[#ffd1dc] text-xs font-black">
+                ${isDaily ? "📅 DAILY" : `LV.${level.id}/200`} · ${level.difficulty}
+              </div>
+              <div class="flex items-center gap-1 px-2 py-1 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] text-[11px] font-black">
+                ${DoodleArt.coinSVG(15)}
+                <span id="g-coins">${st.coins}</span>
+                <span class="opacity-55">·</span>
+                <span id="g-hints-used">💡${st.hintsUsed}</span>
+              </div>
+              <button id="g-bulb" class="tappable-obj anim-bulb w-10 h-10 flex items-center justify-center" aria-label="Hint">
+                ${DoodleArt.bulbSVG(32)}
+              </button>
+            </div>
+
+            <div class="px-2.5 py-2 rounded-xl border-2 border-[#231f20] bg-[#fffdf7]/90 flex-shrink-0">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#4b5568]">
+                <span>${level.category}</span>
+                <span id="g-status-pill" class="px-2 py-0.5 rounded-full border border-[#231f20] ${alreadySolved ? "bg-[#c9f2dc] text-[#231f20]" : "bg-[#ffd1dc] text-[#231f20]"}">
+                  ${alreadySolved ? "Unlocked / Solved ✓" : "Solve or Ad to Skip"}
+                </span>
+              </div>
+              <h2 class="text-sm sm:text-base font-black leading-snug text-[#231f20] mt-0.5">
+                ${level.prompt}
+              </h2>
+            </div>
+
+            <div id="puzzle-stage" class="puzzle-stage"></div>
+
+            <div class="flex items-center justify-between gap-1.5 pt-0.5 flex-shrink-0">
+              <button id="g-hint" class="sketch-btn btn-green hint-circle-btn text-xl" aria-label="Hint">💡</button>
+              <button id="g-skip-ad" class="sketch-btn btn-yellow flex-1 py-2.5 px-2 text-xs ${alreadySolved ? "hidden" : ""}">
+                <span>🎬 Watch Ad to Skip</span>
+              </button>
+              <button id="g-restart" class="sketch-btn btn-cream py-2.5 px-3 text-xs" aria-label="Restart">↻</button>
+              <button id="g-next" ${alreadySolved ? "" : "disabled"} class="sketch-btn btn-red py-2.5 px-3 text-xs" aria-label="Next Level">
+                ${alreadySolved ? "Next ▶" : "🔒 Next"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        AnimationSystem.resize();
+        const stage = document.getElementById("puzzle-stage");
+        PuzzleEngine.reset(level, isDaily, (lv, dailyFlag) => {
+          const first = SaveSystem.markLevelCompleted(lv.id, lv.points);
+          if (dailyFlag) {
+            SaveSystem.state.dailyChallenge.completedDate = SaveSystem.getTodayKey();
+            SaveSystem.save();
+          }
+          const cEl = document.getElementById("g-coins");
+          if (cEl) cEl.textContent = String(SaveSystem.state.coins);
+          const nextBtn = document.getElementById("g-next");
+          if (nextBtn) {
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "Next ▶";
+          }
+          const skipBtn = document.getElementById("g-skip-ad");
+          if (skipBtn) skipBtn.classList.add("hidden");
+          const pill = document.getElementById("g-status-pill");
+          if (pill) {
+            pill.textContent = "Solved ✓";
+            pill.className = "px-2 py-0.5 rounded-full border border-[#231f20] bg-[#c9f2dc] text-[#231f20]";
+          }
+          openVictoryModal(lv, first, dailyFlag);
+        });
+        PuzzleEngine.renderScene(stage, level);
+
+        document.getElementById("g-menu").addEventListener("click", () => {
+          SoundEngine.tap();
+          openPauseModal(level, isDaily);
+        });
+
+        const onHint = () => {
+          SoundEngine.tap();
+          openHintModal(level);
+        };
+        document.getElementById("g-hint").addEventListener("click", onHint);
+        document.getElementById("g-bulb").addEventListener("click", onHint);
+
+        const skipAdBtn = document.getElementById("g-skip-ad");
+        if (skipAdBtn) {
+          skipAdBtn.addEventListener("click", () => {
+            SoundEngine.tap();
+            openWatchAdSkipModal(level);
+          });
+        }
+
+        document.getElementById("g-restart").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          renderGameplay(level.id, isDaily);
+          AnimationSystem.showToast("Level restarted!");
+        });
+
+        document.getElementById("g-next").addEventListener("click", () => {
+          const canAdvance = isDaily
+            ? SaveSystem.state.dailyChallenge.completedDate === SaveSystem.getTodayKey()
+            : SaveSystem.state.completedLevels.includes(level.id) || SaveSystem.state.adSkippedLevels.includes(level.id);
+          if (!canAdvance) {
+            SoundEngine.wrong();
+            openWatchAdSkipModal(level);
+            return;
+          }
+          SoundEngine.pageTurn();
+          const nextId = level.id < SaveSystem.TOTAL_LEVELS ? level.id + 1 : 1;
+          if (!isDaily && level.id % 3 === 0) {
+            openEveryThreeLevelsAdModal(level.id, nextId);
+            return;
+          }
+          renderGameplay(nextId, false);
+        });
+      }
+
+      function openEveryThreeLevelsAdModal(completedLevelId, nextId) {
+        let secondsLeft = 4;
+        openAdModal(`
+          <div class="text-center">
+            <div class="text-2xl">📺</div>
+            <h3 class="font-display text-lg font-bold mt-0.5">Ad Break (Every 3 Levels)</h3>
+            <p class="text-xs font-bold text-[#4b5568] mt-1">
+              Completed Level ${completedLevelId}! Timer: <span id="m3-cd" class="text-[#e54857]">${secondsLeft}s</span>
+            </p>
+            <div id="m3-ad-stage" class="mt-3 p-2.5 rounded-xl border-2 border-[#231f20] bg-[#fffdf7] min-h-[118px] flex flex-col items-center justify-center gap-1.5">
+              <span class="text-[9px] font-black uppercase tracking-wider text-[#4b5568]">Sponsored Ad</span>
+              <div id="ad-modal-slot" class="w-full flex flex-col items-center justify-center overflow-hidden gap-1"></div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button id="m3-continue" disabled class="sketch-btn btn-green w-full py-2.5 text-xs">
+              Wait ${secondsLeft}s to Continue to Level ${nextId}
+            </button>
+          </div>
+        `);
+
+        const slotEl = document.getElementById("ad-modal-slot");
+        AdManager.mountAdsterraInto(slotEl, {
+          includeBanner320: true,
+          includeContainer: true,
+          includePopScript: true,
+          uid: `m3_${completedLevelId}`
+        });
+
+        const btn = document.getElementById("m3-continue");
+        const cdEl = document.getElementById("m3-cd");
+
+        activeAdTimer = setInterval(async () => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            if (cdEl) cdEl.textContent = `${secondsLeft}s`;
+            if (btn) btn.textContent = `Wait ${secondsLeft}s to Continue to Level ${nextId}`;
+          } else {
+            clearInterval(activeAdTimer);
+            activeAdTimer = null;
+            await AdManager.showInterstitial();
+            if (cdEl) cdEl.textContent = "Ready ✓";
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = `Continue to Level ${nextId} ▶`;
+            }
+          }
+        }, 1000);
+
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          closeAdModal();
+          SoundEngine.pageTurn();
+          renderGameplay(nextId, false);
+        });
+      }
+
+      function openWatchAdSkipModal(level) {
+        const nextId = level.id < SaveSystem.TOTAL_LEVELS ? level.id + 1 : 1;
+        let secondsLeft = 4;
+
+        openAdModal(`
+          <div class="text-center">
+            <div class="text-2xl">🎬</div>
+            <h3 class="font-display text-lg font-bold mt-0.5">Stuck on Level ${level.id}?</h3>
+            <p class="text-xs font-bold text-[#4b5568] mt-1">
+              Watch the ad below to unlock & advance to Level ${nextId}.
+            </p>
+            <div id="skip-ad-box" class="mt-3 p-2.5 rounded-xl border-2 border-[#231f20] bg-[#fffdf7] min-h-[118px] flex flex-col items-center justify-center">
+              <span class="text-[9px] font-black uppercase tracking-wider text-[#4b5568] mb-1">Sponsored Ad</span>
+              <div id="ad-modal-slot" class="w-full flex flex-col items-center justify-center text-[11px] font-extrabold text-[#231f20] gap-1"></div>
+              <div class="mt-1 text-[10px] font-bold text-[#4b5568]">
+                Ad timer: <span id="skip-cd" class="text-[#e54857]">${secondsLeft}s</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button id="skip-ad-confirm" disabled class="sketch-btn btn-green w-full py-2.5 text-xs">
+              Wait ${secondsLeft}s to Continue to Level ${nextId}
+            </button>
+            <button id="skip-ad-cancel" class="sketch-btn btn-cream w-full py-2 text-xs">
+              Back to Puzzle
+            </button>
+          </div>
+        `);
+
+        AdManager.mountAdsterraInto(document.getElementById("ad-modal-slot"), {
+          includeBanner320: true,
+          includeContainer: true,
+          includePopScript: true,
+          uid: `skip_${level.id}`
+        });
+
+        const confirmBtn = document.getElementById("skip-ad-confirm");
+        const cdEl = document.getElementById("skip-cd");
+
+        activeAdTimer = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            if (cdEl) cdEl.textContent = `${secondsLeft}s`;
+            if (confirmBtn) confirmBtn.textContent = `Wait ${secondsLeft}s to Continue to Level ${nextId}`;
+          } else {
+            clearInterval(activeAdTimer);
+            activeAdTimer = null;
+            if (cdEl) cdEl.textContent = "Ready ✓";
+            if (confirmBtn) {
+              confirmBtn.disabled = false;
+              confirmBtn.innerHTML = `✅ Ad Watched · Go to Level ${nextId} ▶`;
+            }
+          }
+        }, 1000);
+
+        confirmBtn.addEventListener("click", async () => {
+          if (confirmBtn.disabled) return;
+          closeAdModal();
+          SoundEngine.tap();
+          const res = await AdManager.showRewarded(0);
+          if (res.rewarded) {
+            SaveSystem.unlockLevel(level.id, true);
+            SoundEngine.hint();
+            AnimationSystem.showToast(`Unlocked Level ${nextId}!`);
+            if (level.id % 3 === 0) {
+              openEveryThreeLevelsAdModal(level.id, nextId);
+            } else {
+              renderGameplay(nextId, false);
+            }
+          }
+        });
+
+        document.getElementById("skip-ad-cancel").addEventListener("click", () => {
+          closeAdModal();
+          SoundEngine.tap();
+        });
+      }
+
+      function renderLevels() {
+        closeModal();
+        closeAdModal();
+        AdManager.showBanner("levels");
+        const st = SaveSystem.state;
+        let diff = "All";
+
+        function cardsHtml(filter) {
+          const items =
+            filter === "All"
+              ? LevelGenerator.ALL_LEVELS
+              : LevelGenerator.ALL_LEVELS.filter(l => l.difficulty === filter);
+
+          return items.map(lv => {
+            const done = st.completedLevels.includes(lv.id);
+            const skipped = st.adSkippedLevels.includes(lv.id);
+            const unlocked = SaveSystem.isLevelUnlocked(lv.id);
+            const cur = st.currentLevel === lv.id;
+            const bg = done ? "#c9f2dc" : skipped ? "#cde8ff" : unlocked ? (cur ? "#fff0a8" : "#fffdf7") : "#e5e7eb";
+            const badge = done ? "✓ Done" : skipped ? "Ad Skip" : unlocked ? lv.difficulty.slice(0, 3) : "🔒 Lock";
+            return `
+              <button data-lv="${lv.id}" data-locked="${unlocked ? "0" : "1"}" style="background:${bg};" class="tappable-obj py-2 rounded-xl border-2 border-[#231f20] flex flex-col items-center justify-center shadow-[0_2.5px_0_#231f20]">
+                <span class="text-sm font-black">${lv.id}</span>
+                <span class="text-[9px] font-bold opacity-85">${badge}</span>
+              </button>
+            `;
+          }).join("");
+        }
+
+        screenRoot().innerHTML = `
+          <div class="anim-page flex-1 min-h-0 flex flex-col px-3 pt-2 pb-2 gap-2">
+            <div class="flex items-center justify-between">
+              <button id="l-home" class="sketch-btn btn-cream px-3 py-1.5 text-xs">← Home</button>
+              <h2 class="font-display text-base font-bold">Levels (1–200)</h2>
+              <div class="px-2.5 py-1 rounded-lg border-2 border-[#231f20] bg-[#c9f2dc] text-xs font-black">
+                ${st.completedLevels.length}/200
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              ${["All", "Easy", "Medium", "Hard", "Expert"].map(d => `
+                <button data-d="${d}" class="sketch-btn ${d === diff ? "btn-yellow" : "btn-cream"} px-2.5 py-1 text-[11px]">${d}</button>
+              `).join("")}
+            </div>
+
+            <div id="l-grid" class="grid grid-cols-5 gap-2 overflow-y-auto custom-scroll pr-1 flex-1 min-h-0 py-1">
+              ${cardsHtml(diff)}
+            </div>
+          </div>
+        `;
+
+        const bindCards = () => {
+          screenRoot().querySelectorAll("[data-lv]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const lvId = Number(btn.dataset.lv);
+              const isLocked = btn.dataset.locked === "1";
+              if (isLocked) {
+                SoundEngine.wrong();
+                openUnlockLevelModal(lvId);
+                return;
+              }
+              SoundEngine.pageTurn();
+              renderGameplay(lvId, false);
+            });
+          });
+        };
+        bindCards();
+
+        screenRoot().querySelectorAll("[data-d]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            SoundEngine.tap();
+            diff = btn.dataset.d;
+            screenRoot().querySelectorAll("[data-d]").forEach(b => {
+              b.className = `sketch-btn ${b.dataset.d === diff ? "btn-yellow" : "btn-cream"} px-2.5 py-1 text-[11px]`;
+            });
+            const grid = document.getElementById("l-grid");
+            if (grid) {
+              grid.innerHTML = cardsHtml(diff);
+              bindCards();
+            }
+          });
+        });
+
+        document.getElementById("l-home").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          renderHome();
+        });
+      }
+
+      function openUnlockLevelModal(targetLevelId) {
+        openModal(`
+          <div class="text-center">
+            <div class="text-3xl">🔒</div>
+            <h3 class="font-display text-lg font-bold mt-1">Level ${targetLevelId} is Locked</h3>
+            <p class="text-xs font-bold text-[#4b5568] mt-1">
+              Solve puzzles in order, or watch a test ad placeholder to unlock Level ${targetLevelId}.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button id="ul-ad" class="sketch-btn btn-yellow w-full py-2.5 text-xs">
+              🎬 Watch Ad to Unlock Level ${targetLevelId}
+            </button>
+            <button id="ul-close" class="sketch-btn btn-cream w-full py-2 text-xs">
+              Keep Playing Current Level
+            </button>
+          </div>
+        `);
+
+        document.getElementById("ul-ad").addEventListener("click", async () => {
+          SoundEngine.tap();
+          AnimationSystem.showToast("Playing test ad placeholder...");
+          const res = await AdManager.showRewarded(0);
+          if (res.rewarded) {
+            SaveSystem.state.unlockedLevel = Math.max(SaveSystem.state.unlockedLevel, targetLevelId);
+            SaveSystem.state.currentLevel = targetLevelId;
+            for (let i = 1; i < targetLevelId; i++) {
+              if (!SaveSystem.state.completedLevels.includes(i) && !SaveSystem.state.adSkippedLevels.includes(i)) {
+                SaveSystem.state.adSkippedLevels.push(i);
+              }
+            }
+            SaveSystem.state.adSkippedLevels.sort((a, b) => a - b);
+            SaveSystem.save();
+            SoundEngine.hint();
+            renderGameplay(targetLevelId, false);
+          }
+        });
+
+        document.getElementById("ul-close").addEventListener("click", () => {
+          SoundEngine.tap();
+          closeModal();
+        });
+      }
+
+      function openHintModal(level) {
+        const cost = 15;
+        const st = SaveSystem.state;
+        openModal(`
+          <h3 class="text-base font-black text-center">💡 Need a Hint?</h3>
+          <p class="text-xs font-bold text-center text-[#4b5568] mt-1">
+            Spend ${cost} coins to reveal a clue (Coins: <span id="hm-coins">${st.coins}</span>)
+          </p>
+          <div id="hint-reveal-box" class="hidden mt-3 p-3 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] text-xs font-extrabold leading-relaxed">
+            ${level.hint}
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button id="hint-confirm" class="sketch-btn btn-green w-full py-2.5 text-xs">
+              Spend ${cost} Coins for Hint
+            </button>
+            <button id="hint-reward-ad" class="sketch-btn btn-yellow w-full py-2 text-xs">
+              🎬 Watch Test Ad (+25 Coins)
+            </button>
+            <button id="hint-close" class="sketch-btn btn-cream w-full py-2 text-xs">
+              Close
+            </button>
+          </div>
+        `);
+
+        document.getElementById("hint-confirm").addEventListener("click", () => {
+          if (SaveSystem.state.coins < cost) {
+            AnimationSystem.showToast("Not enough coins! Tap Watch Test Ad (+25).");
+            return;
+          }
+          SaveSystem.state.coins -= cost;
+          SaveSystem.state.hintsUsed += 1;
+          SaveSystem.save();
+          SoundEngine.hint();
+
+          const cEl = document.getElementById("g-coins");
+          if (cEl) cEl.textContent = String(SaveSystem.state.coins);
+          const hEl = document.getElementById("g-hints-used");
+          if (hEl) hEl.textContent = `💡${SaveSystem.state.hintsUsed}`;
+          const hmCoins = document.getElementById("hm-coins");
+          if (hmCoins) hmCoins.textContent = String(SaveSystem.state.coins);
+
+          const box = document.getElementById("hint-reveal-box");
+          if (box) box.classList.remove("hidden");
+          const conf = document.getElementById("hint-confirm");
+          if (conf) conf.disabled = true;
+        });
+
+        document.getElementById("hint-reward-ad").addEventListener("click", async () => {
+          SoundEngine.tap();
+          const res = await AdManager.showRewarded(25);
+          if (res.rewarded) {
+            SaveSystem.state.coins += res.coinsGranted;
+            SaveSystem.save();
+            SoundEngine.hint();
+            const cEl = document.getElementById("g-coins");
+            if (cEl) cEl.textContent = String(SaveSystem.state.coins);
+            const hmCoins = document.getElementById("hm-coins");
+            if (hmCoins) hmCoins.textContent = String(SaveSystem.state.coins);
+            AnimationSystem.showToast(`+${res.coinsGranted} bonus coins added!`);
+          }
+        });
+
+        document.getElementById("hint-close").addEventListener("click", () => {
+          SoundEngine.tap();
+          closeModal();
+        });
+      }
+
+      function openVictoryModal(level, isFirst, isDaily) {
+        const nextId = level.id < SaveSystem.TOTAL_LEVELS ? level.id + 1 : 1;
+        openModal(`
+          <div class="text-center">
+            <div class="text-3xl">🎉</div>
+            <h3 class="font-display text-xl font-bold mt-1">Level ${level.id} Solved!</h3>
+            <p class="text-xs font-extrabold text-[#1d783d] mt-0.5">
+              ${isFirst ? `+${level.points} pts · +10 coins!` : "Replayed & solved!"}
+            </p>
+            <div class="mt-3 p-2.5 rounded-xl border-2 border-[#231f20] bg-[#cde8ff]/60 text-xs font-bold text-left">
+              ${level.explanation}
+            </div>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button id="vic-next" class="sketch-btn btn-red w-full py-3 text-sm">
+              ${isDaily ? "🏠 Back to Home" : `Next Level (${nextId}) ▶`}
+            </button>
+            <button id="vic-home" class="sketch-btn btn-cream w-full py-2 text-xs">
+              Home Screen
+            </button>
+          </div>
+        `);
+
+        document.getElementById("vic-next").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          if (isDaily) {
+            renderHome();
+          } else if (level.id % 3 === 0) {
+            openEveryThreeLevelsAdModal(level.id, nextId);
+          } else {
+            renderGameplay(nextId, false);
+          }
+        });
+
+        document.getElementById("vic-home").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          renderHome();
+        });
+      }
+
+      function openPauseModal(level, isDaily) {
+        openModal(`
+          <h3 class="text-lg font-black text-center">Paused</h3>
+          <p class="text-xs font-bold text-center text-[#4b5568] mt-0.5">
+            ${isDaily ? "Daily Challenge" : `Level ${level.id} · ${level.category}`}
+          </p>
+          <div class="mt-4 flex flex-col gap-2">
+            <button id="p-resume" class="sketch-btn btn-green w-full py-2.5 text-sm">▶ Resume</button>
+            <button id="p-restart" class="sketch-btn btn-yellow w-full py-2.5 text-xs">↻ Restart</button>
+            <button id="p-levels" class="sketch-btn btn-sky w-full py-2.5 text-xs">🗂️ Level Select</button>
+            <button id="p-settings" class="sketch-btn btn-cream w-full py-2.5 text-xs">⚙️ Settings</button>
+            <button id="p-home" class="sketch-btn btn-cream w-full py-2.5 text-xs">🏠 Home</button>
+          </div>
+        `);
+
+        document.getElementById("p-resume").addEventListener("click", () => { SoundEngine.tap(); closeModal(); });
+        document.getElementById("p-restart").addEventListener("click", () => { SoundEngine.pageTurn(); renderGameplay(level.id, isDaily); });
+        document.getElementById("p-levels").addEventListener("click", () => { SoundEngine.pageTurn(); renderLevels(); });
+        document.getElementById("p-settings").addEventListener("click", () => { SoundEngine.tap(); openSettingsModal(); });
+        document.getElementById("p-home").addEventListener("click", () => { SoundEngine.pageTurn(); renderHome(); });
+      }
+
+      function openDailyModal() {
+        const today = SaveSystem.getTodayKey();
+        const dc = SaveSystem.state.dailyChallenge;
+        const claimed = dc.lastClaimedDate === today;
+        const done = dc.completedDate === today;
+        const hash = today.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const dailyLv = LevelGenerator.ALL_LEVELS[hash % LevelGenerator.ALL_LEVELS.length];
+
+        openModal(`
+          <h3 class="text-lg font-black text-center">📅 Daily Challenge</h3>
+          <p class="text-xs font-bold text-center text-[#4b5568] mt-0.5">${today}</p>
+          <div class="my-3 p-3 rounded-xl border-2 border-[#231f20] bg-[#fff0a8] text-xs font-bold">
+            <div>Reward: <span class="font-black">+30 Coins</span></div>
+            <div class="mt-1">Today's Puzzle: <span class="font-black">Level #${dailyLv.id} (${dailyLv.category})</span></div>
+            <div class="mt-1">Status: <span class="font-black">${done ? "Completed ✓" : "Ready"}</span></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button id="d-claim" ${claimed ? "disabled" : ""} class="sketch-btn btn-green w-full py-2.5 text-xs">
+              ${claimed ? "Claimed Today ✓" : "🎁 Claim +30 Daily Coins"}
+            </button>
+            <button id="d-play" class="sketch-btn btn-red w-full py-3 text-sm">▶ Play Daily Puzzle</button>
+            <button id="d-close" class="sketch-btn btn-cream w-full py-2 text-xs">Close</button>
+          </div>
+        `);
+
+        document.getElementById("d-claim").addEventListener("click", () => {
+          if (SaveSystem.state.dailyChallenge.lastClaimedDate === today) return;
+          SaveSystem.state.dailyChallenge.lastClaimedDate = today;
+          SaveSystem.state.coins += 30;
+          SaveSystem.save();
+          SoundEngine.hint();
+          AnimationSystem.showToast("+30 Daily Coins claimed!");
+          openDailyModal();
+        });
+
+        document.getElementById("d-play").addEventListener("click", () => {
+          SoundEngine.pageTurn();
+          renderGameplay(dailyLv.id, true);
+        });
+
+        document.getElementById("d-close").addEventListener("click", () => {
+          SoundEngine.tap();
+          closeModal();
+        });
+      }
+
+      function openSettingsModal() {
+        const st = SaveSystem.state;
+        openModal(`
+          <h3 class="text-lg font-black text-center">⚙️ Settings</h3>
+          <div class="my-3 flex flex-col gap-2">
+            <button id="s-sfx" class="sketch-btn btn-cream w-full py-2.5 px-3 text-xs justify-between">
+              <span>Sound Effects</span>
+              <span class="font-black">${st.settings.soundFx ? "ON 🔊" : "OFF 🔇"}</span>
+            </button>
+            <button id="s-bgm" class="sketch-btn btn-cream w-full py-2.5 px-3 text-xs justify-between">
+              <span>Background Tune</span>
+              <span class="font-black">${st.settings.bgm ? "ON 🎵" : "OFF"}</span>
+            </button>
+            <div id="s-reset-box" class="mt-1 p-2.5 rounded-xl border-2 border-[#231f20] bg-[#ffd1dc]/65">
+              <button id="s-reset-ask" class="sketch-btn btn-red w-full py-2 text-xs">🗑️ Reset Progress</button>
+            </div>
+          </div>
+          <button id="s-close" class="sketch-btn btn-sky w-full py-2 text-xs">Done</button>
+        `);
+
+        document.getElementById("s-sfx").addEventListener("click", () => {
+          SaveSystem.state.settings.soundFx = !SaveSystem.state.settings.soundFx;
+          SaveSystem.save();
+          if (SaveSystem.state.settings.soundFx) SoundEngine.tap();
+          openSettingsModal();
+        });
+
+        document.getElementById("s-bgm").addEventListener("click", () => {
+          SaveSystem.state.settings.bgm = !SaveSystem.state.settings.bgm;
+          SaveSystem.save();
+          SoundEngine.syncBgm();
+          if (SaveSystem.state.settings.bgm) SoundEngine.unlock();
+          SoundEngine.tap();
+          openSettingsModal();
+        });
+
+        document.getElementById("s-reset-ask").addEventListener("click", () => {
+          SoundEngine.tap();
+          const box = document.getElementById("s-reset-box");
+          if (!box) return;
+          box.innerHTML = `
+            <p class="text-[11px] font-extrabold text-center mb-2">Reset all 200 levels, coins & score?</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="s-reset-yes" class="sketch-btn btn-red py-1.5 text-xs">Yes, Reset</button>
+              <button id="s-reset-no" class="sketch-btn btn-cream py-1.5 text-xs">Cancel</button>
+            </div>
+          `;
+          document.getElementById("s-reset-yes").addEventListener("click", () => {
+            SaveSystem.resetAll();
+            SoundEngine.wrong();
+            AnimationSystem.showToast("Progress reset!");
+            renderHome();
+          });
+          document.getElementById("s-reset-no").addEventListener("click", () => {
+            SoundEngine.tap();
+            openSettingsModal();
+          });
+        });
+
+        document.getElementById("s-close").addEventListener("click", () => {
+          SoundEngine.tap();
+          closeModal();
+        });
+      }
+
+      return { buildSpiral, renderHome, renderGameplay, renderLevels };
+    })();
+
+    /* ========================================================================
+       9. Application Bootstrap
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      SaveSystem.load();
+      SoundEngine.syncBgm();
+      AnimationSystem.initCanvas();
+      UIController.buildSpiral();
+      AdManager.ensureTopBanner(true);
+      UIController.renderHome();
+    });
+
+    window.addEventListener("pointerdown", () => {
+      SoundEngine.unlock();
+    }, { once: true });
+  </script>
+</body>
+</html>
